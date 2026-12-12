@@ -1,0 +1,18 @@
+Package: allquayllu
+Type: Project
+Title: Allqu Ayllu
+Version: 1.2.0
+Description: Suite Shiny para el aprendizaje y el análisis estadístico.
+    Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic)
+    bajo la dirección de Geraldo César Flores Suárez.
+License: GPL-3
+Encoding: UTF-8
+Authors@R: person(given = "Geraldo César", family = "Flores Suárez",
+    email = "flores.geraldo@pucp.edu.pe", role = c("aut", "cre"),
+    comment = c(ORCID = "0000-0001-9465-5419"))
+Imports: arrow, bslib, DBI, DT, flextable, fontLiberation, foreign, fst, ggplot2,
+        GPArotation, haven, htmltools, jmvReadWrite, jsonlite, lavaan,
+        lme4, lmerTest, mclust, nnet, officer, openssl, openxlsx, ordinal,
+        psych, ragg, R.matlab, readODS, readr, readxl, renv, rio, RSQLite,
+        rstatix, shiny, systemfonts, tidyr, vroom, withr, xml2
+Suggests: png

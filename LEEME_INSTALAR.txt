@@ -1,0 +1,44 @@
+ALLQU AYLLU · CÓMO INSTALARLO EN SU COMPUTADORA
+
+FORMA FÁCIL (no necesita RStudio)
+- Windows: abra Allqu-Ayllu-1.2.0-windows.exe y siga el asistente. Si no tiene
+  R, se instala solo. Si aparece «Windows protegió su PC», pulse «Más
+  información» y «Ejecutar de todas formas». Luego use el ícono «Allqu Ayllu»
+  del escritorio.
+- Mac: descomprima Allqu-Ayllu-1.2.0-mac.zip, arrastre «Allqu Ayllu» a
+  Aplicaciones y ábralo. Si no tiene R, le ofrece instalarlo. La primera vez
+  vaya a Configuración del Sistema > Privacidad y seguridad > «Abrir de todos
+  modos».
+La primera vez se descargan los paquetes (10 a 30 minutos) en una ventana que
+muestra el avance; después abre en segundos. Para cerrar, cierre esa ventana.
+
+FORMA MANUAL (con RStudio)
+1. Instale R 4.5 o 4.6 desde https://cloud.r-project.org
+   (Windows: "Download R for Windows" > "base").
+2. Instale RStudio Desktop desde https://posit.co/download/rstudio-desktop/
+3. Descomprima allqu-ayllu.zip en una carpeta fija, por ejemplo Documentos.
+4. Haga doble clic en Allqu-Ayllu.Rproj. Se abrirá RStudio en esa carpeta.
+5. En la Console de RStudio (panel de abajo) escriba
+   source("iniciar_allqu_ayllu.R") y pulse Enter.
+   No use el botón «Run App»: se salta la instalación de paquetes.
+
+Sus datos no salen de su computadora cuando usa Allqu Ayllu de esta forma.
+
+POR QUÉ EXISTE ALLQU AYLLU
+Allqu Ayllu nació para que estudiantes y docentes no tengan que pedir código
+cada vez que necesitan un análisis, sobre todo a una inteligencia artificial,
+como hoy es frecuente. Un código generado a pedido no siempre es correcto,
+cambia de una consulta a otra y rara vez queda revisado. Aquí cada resultado
+viene acompañado de un proyecto en R que lo reproduce paso a paso. Ese código
+es abierto y está pensado para ser examinado: invitamos a especialistas en
+estadística y psicometría a revisarlo, validarlo y reportar errores o mejoras.
+Allqu Ayllu nació también para ser mejorado: cualquier persona puede estudiar
+su código, corregirlo o ampliarlo, con o sin ayuda de una IA, conforme a la
+licencia GPL-3.
+
+USO DE INTELIGENCIA ARTIFICIAL
+Allqu Ayllu fue concebido y dirigido por Geraldo César Flores Suárez. El código
+y los documentos (textos de ayuda, guías, bases de ejemplo y documentación)
+fueron elaborados por ChatGPT (OpenAI) y Claude (Anthropic), bajo su dirección,
+revisión y validación. Estas revisiones mediante IA no sustituyen una revisión
+humana externa independiente.

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Si usa Allqu Ayllu en su trabajo, cítelo con estos datos."
+type: software
+title: "Allqu Ayllu: suite estadística reproducible para la investigación en psicología y educación"
+version: "1.2.0"
+date-released: "2026-12-11"
+license: GPL-3.0-only
+authors:
+  - family-names: "Flores Suárez"
+    given-names: "Geraldo César"
+    orcid: "https://orcid.org/0000-0001-9465-5419"
+abstract: >-
+  Allqu Ayllu es una suite en R y Shiny para estudiantes de tesis y docentes de
+  psicología y educación. Reúne cinco programas (Allqucha, Allqu, Hatun Allqu,
+  Yupaq Allqu y Allqu Tariq) para preparar bases, analizar datos, evaluar
+  instrumentos y producir tablas y figuras en estilo APA 7. Cada resultado se
+  acompaña de un proyecto en R que lo reproduce paso a paso.
+  El código y los documentos fueron elaborados por ChatGPT (OpenAI) y Claude
+  (Anthropic), bajo la dirección, revisión y validación de Geraldo César
+  Flores Suárez.
+keywords:
+  - estadística
+  - psicometría
+  - R
+  - Shiny
+  - APA 7
+  - reproducibilidad
+  - educación
+  - psicología

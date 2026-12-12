@@ -1,0 +1,93 @@
+#!/bin/bash
+# Allqu Ayllu · Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic) bajo la dirección de Geraldo César Flores Suárez. Licencia GPL-3.
+# Allqu Ayllu para macOS: revisa que R esté instalado (si falta, lo descarga e
+# instala con permiso del usuario), copia la suite a la carpeta del usuario y
+# la abre en una ventana de Terminal que muestra el avance.
+
+RECURSOS="$(cd "$(dirname "$0")/../Resources" && pwd)"
+DATOS="$HOME/Library/Application Support/Allqu Ayllu"
+VERSION="$(cat "$RECURSOS/version.txt" 2>/dev/null || echo 0)"
+
+avisar() {
+  /usr/bin/osascript -e "display dialog \"$1\" with title \"Allqu Ayllu\" buttons {\"Aceptar\"} default button 1 with icon note" >/dev/null 2>&1
+}
+preguntar() {  # devuelve 0 si el usuario pulsa el botón principal
+  /usr/bin/osascript -e "display dialog \"$1\" with title \"Allqu Ayllu\" buttons {\"Cancelar\", \"$2\"} default button 2 cancel button 1 with icon note" >/dev/null 2>&1
+}
+
+buscar_rscript() {
+  for c in /Library/Frameworks/R.framework/Resources/bin/Rscript /usr/local/bin/Rscript /opt/homebrew/bin/Rscript; do
+    if [ -x "$c" ]; then echo "$c"; return 0; fi
+  done
+  command -v Rscript 2>/dev/null
+}
+
+url_instalador_r() {
+  local arq macos base pagina archivo
+  arq="$(uname -m)"
+  macos="$(sw_vers -productVersion | cut -d. -f1)"
+  base="https://cloud.r-project.org/bin/macosx"
+  if [ "$macos" -lt 11 ]; then return 1; fi
+  if [ "$arq" = "arm64" ] && [ "$macos" -ge 14 ]; then
+    pagina="$(curl -fsSL "$base/")" || return 1
+    archivo="$(printf '%s' "$pagina" | grep -oE 'sonoma-arm64/base/R-4\.[56]\.[0-9]+-arm64\.pkg' | head -1)"
+  elif [ "$arq" = "arm64" ]; then
+    pagina="$(curl -fsSL "$base/big-sur-arm64/base/")" || return 1
+    archivo="$(printf '%s' "$pagina" | grep -oE 'R-4\.5\.[0-9]+-arm64\.pkg' | sort -V | tail -1)"
+    [ -n "$archivo" ] && archivo="big-sur-arm64/base/$archivo"
+  else
+    pagina="$(curl -fsSL "$base/")" || return 1
+    archivo="$(printf '%s' "$pagina" | grep -oE 'big-sur-x86_64/base/R-4\.[56]\.[0-9]+-x86_64\.pkg' | head -1)"
+  fi
+  [ -n "$archivo" ] || return 1
+  echo "$base/$archivo"
+}
+
+RSCRIPT="$(buscar_rscript)"
+if [ -z "$RSCRIPT" ]; then
+  preguntar "Allqu Ayllu necesita R, un programa gratuito de estadística.\n\nNo lo encontramos en su Mac. ¿Desea descargarlo e instalarlo ahora? (unos 100 MB)" "Instalar R" || exit 0
+  URL="$(url_instalador_r)"
+  if [ -z "$URL" ]; then
+    avisar "No se pudo descargar R automáticamente (revise su conexión o su versión de macOS, que debe ser 11 o posterior).\n\nPuede instalarlo a mano desde https://cloud.r-project.org y luego volver a abrir Allqu Ayllu."
+    /usr/bin/open "https://cloud.r-project.org/bin/macosx/"
+    exit 1
+  fi
+  PKG="$(mktemp -d)/$(basename "$URL")"
+  if ! curl -fL --retry 3 -o "$PKG" "$URL"; then
+    avisar "La descarga de R se interrumpió. Revise su conexión a internet y vuelva a abrir Allqu Ayllu."
+    exit 1
+  fi
+  /usr/bin/open -W "$PKG"
+  RSCRIPT="$(buscar_rscript)"
+  if [ -z "$RSCRIPT" ]; then
+    avisar "Cuando termine de instalar R, vuelva a abrir Allqu Ayllu."
+    exit 0
+  fi
+fi
+
+# Copia la suite fuera de la aplicación (macOS puede abrir las apps
+# descargadas desde una ubicación de solo lectura).
+mkdir -p "$DATOS"
+if [ "$(cat "$DATOS/suite/.version" 2>/dev/null)" != "$VERSION" ]; then
+  rm -rf "$DATOS/suite"
+  cp -R "$RECURSOS/allqu-ayllu" "$DATOS/suite"
+  echo "$VERSION" > "$DATOS/suite/.version"
+fi
+
+# Ventana de Terminal: muestra el avance y, al cerrarla, se cierra Allqu Ayllu.
+LANZADOR="$DATOS/abrir_allqu_ayllu.command"
+cat > "$LANZADOR" <<LANZ
+#!/bin/bash
+clear
+echo "Allqu Ayllu $VERSION"
+echo "No cierre esta ventana mientras use Allqu Ayllu."
+echo
+export ALLQU_CARPETA="$DATOS/suite"
+export ALLQU_BIBLIOTECA="$DATOS/paquetes"
+export LANG=es_ES.UTF-8 LC_ALL=es_ES.UTF-8
+cd "\$ALLQU_CARPETA" && "$RSCRIPT" --no-save iniciar_allqu_ayllu.R
+echo
+echo "Allqu Ayllu se cerró. Ya puede cerrar esta ventana."
+LANZ
+chmod +x "$LANZADOR"
+/usr/bin/open -a Terminal "$LANZADOR"

@@ -1,0 +1,35 @@
+Módulo	Análisis y escenarios sintéticos	Estado	Tolerancia y comprobación	Observaciones
+Allqu	Descriptivos cuantitativos sin grupo y por grupo	✔	1e-10; Word XML y capas PNG	Histograma y caja; rasterización puede variar entre procesos
+Allqu	Descriptivos categóricos sin grupo y por grupo	✔	1e-10; Word XML y capas PNG	Distribución y recuentos con valores perdidos
+Allqu	Normalidad global y por grupos	✔	1e-10; W y p sin redondear; Word XML y capas PNG	Incluye histograma, Q-Q e informe de supuestos
+Allqu	Correlación de Pearson y Spearman entre dos variables	✔	1e-10; coeficiente, p, n y supuestos; Word XML y capas PNG	Originales Excel, CSV y SPSS; también se probó la ruta sin original
+Allqu	Matriz de correlaciones y matriz por constructos	✔	1e-10; matrices completas de coeficientes y p; Word XML y capas PNG	El mapa corresponde a las variables y dimensiones seleccionadas
+Allqu	Asociación, χ² de independencia	✔	1e-10; Word XML y PNG píxel a píxel	Incluye esperados, residuos y V de Cramér
+Allqu	Asociación, Fisher exacto	✔	1e-10; Word XML y PNG píxel a píxel	Tabla 2 × 2 con frecuencias esperadas bajas
+Allqu	Asociación, Fisher Monte Carlo	✔	1e-10; Word XML y PNG píxel a píxel	Semilla 11220; 20 000 réplicas
+Allqu	Comparaciones, t de Student, t de Welch y Mann–Whitney	✔	1e-10; estadísticos, efectos, supuestos, Word XML y capas PNG	Tres escenarios de grupos independientes
+Allqu	Comparaciones, ANOVA y Tukey HSD	✔	1e-10; contrastes y post hoc sin redondear, Word XML y capas PNG	Semilla 11221 para la dispersión visual de puntos
+Allqu	Comparaciones, ANOVA de Welch y Games–Howell	✔	1e-10; contrastes y post hoc sin redondear, Word XML y capas PNG	Se reprodujo el post hoc significativo de tres grupos
+Allqu	Comparaciones, Kruskal–Wallis y Dunn-Holm	✔	1e-10; contrastes y post hoc sin redondear, Word XML y capas PNG	Se reprodujo el post hoc significativo de tres grupos
+Allqu	Comparaciones, t pareada y Wilcoxon pareado	✔	1e-10; estadísticos, efectos, supuestos, Word XML y capas PNG	Incluye Q-Q de las diferencias
+Allqu	Comparaciones, ANOVA repetido con Greenhouse–Geisser y Friedman	✔	1e-10; estadísticos y post hoc de Holm sin redondear, Word XML y capas PNG	También se genera el Q-Q de residuos
+Allqu	Comparaciones, ANOVA mixto y contrastes simples	✔	1e-10; efectos y contrastes Holm sin redondear, Word XML y capas PNG	Prueba con interacción significativa
+Allqu	Regresión lineal	✔	1e-10; ajuste, coeficientes, diagnósticos, Word XML y capas PNG	Incluye Q-Q, residuos frente a ajustados, Cook e informe
+Allqu	Regresión logística binaria	✔	1e-10; ajuste, coeficientes, diagnósticos, Word XML y capas PNG	Evento de referencia explícito; incluye Cook e informe
+Allqu	Regresión ordinal	✔	1e-10; categorías predichas, exactitud, ajuste, Word XML y capas PNG	Orden explícito; semilla 11226 para empates al predecir clases
+Allqu	Regresión multinomial	✔	1e-10; ajuste, coeficientes, predicción, Word XML y capas PNG	Categoría de referencia explícita; semilla 11222
+Hatun	Longitudinal, tiempo continuo y momentos categóricos	✔	1e-10; coeficientes, varianzas, residuos, Word XML y capas PNG	Caso continuo con grupo y pendiente aleatoria; caso categórico con intercepto
+Hatun	Modelos mixtos, intercepto y pendiente aleatoria	✔	1e-10; coeficientes, varianzas, residuos, Word XML y capas PNG	Incluye Q-Q y residuos frente a los ajustados
+Hatun	Perfiles, indicadores originales y estandarizados	✔	1e-10; clasificación, probabilidades, ajuste, Word XML y capas PNG	Semilla 11223; la prueba de 2200 casos ejercita el muestreo
+Hatun	Mediación	✔	1e-10; efectos, IC, las 200 remuestras, Word XML y capas PNG	Semilla 2026; incluye distribución bootstrap y tres Q-Q
+Hatun	Moderación	✔	1e-10; coeficientes, pendientes, Word XML y capas PNG	Conserva el centrado y genera el Q-Q
+Yupaq	Análisis paralelo	✔	1e-10; valores propios observados y simulados, Word XML y capas PNG	Semilla 2026, 50 iteraciones y un núcleo
+Yupaq	AFE	✔	1e-10; KMO, Bartlett, cargas, comunalidades, Word XML y capas PNG	MINRES, rotación oblimin y semilla 11225 en la prueba
+Yupaq	AFC continuo y ordinal	✔	1e-10; ajuste, cargas, correlaciones, Word XML y capas PNG	MLR/FIML y WLSMV
+Yupaq	Confiabilidad	✔	1e-10; alfa, omega y correlación ítem-resto, Word XML y capas PNG	Semilla 11224 para omega
+Yupaq	Validez convergente y discriminante, continua y ordinal	✔	1e-10; AVE, CR, correlaciones, Word XML y capas PNG	Reestima el AFC correspondiente
+Yupaq	Invariancia continua y ordinal	✔	1e-10; ajuste y cambios de ajuste, Word XML y capas PNG	Se probaron dos grupos, con los criterios de estimación de cada ruta
+Tariq	Conversión Excel a .allqu	✔	1e-10; datos, contrato y diagnóstico, Word XML y PNG generado	Excel original idéntico por huella; el proyecto regenerado conserva los datos
+Tariq	Exportación .allqu a CSV, XLSX, SAV, DTA, RDS y XPT	✔	1e-10; datos, diagnóstico, Word XML y PNG generado	Se cotejó el contenido reimportado de los seis formatos con la exportación de la app
+Suite	Reproducir toda la sesión	✔	1e-10 en cada guion; fuente idéntica por huella	Se probaron tres análisis ordenados de Allqu y Hatun con una sola importación y preparación
+Entorno	Instalación nueva con renv sin caché	✔	R 4.5.1 en Linux; biblioteca personal vacía y caché deshabilitada	Correlación y sesión: 87 paquetes en la biblioteca del proyecto, ✔ coincide, Word y PNG. Con R 4.6 instalar.R se detiene y pide R 4.5.x. Windows y macOS sin probar

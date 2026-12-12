@@ -1,0 +1,91 @@
+ALLQU AYLLU · REPRODUCCIÓN PASO A PASO EN R
+
+El estado por análisis y la tolerancia constan en ESTADO_REPRODUCCION.tsv.
+Se usó R 4.5.1 y datos sintéticos. Cada guion se ejecutó en un proceso
+sin perfiles ni objetos de la sesión Shiny. Las pruebas de regresión
+están en tests/reproduccion_*.R; la comparación de capas de ggplot está
+en tests/huella_grafica.R.
+
+ARCHIVOS
+
+R/puente_r.R y R/preparacion_reproducible.R comparten el empaquetado,
+la importación, la preparación y las comprobaciones. Las funciones
+estadísticas y de salida están en R/*_reproducible.R,
+R/descriptivos_reproducibles.R y R/salidas_correlacion.R.
+Los guiones numerados se encuentran en inst/reproduccion/.
+Los módulos llaman a esas funciones desde apps/allqu/, apps/hatun/,
+apps/yupaq/app.R y apps/tariq/app.R. app.R registra el orden de la
+sesión. DESCRIPTION y renv.lock fijan las dependencias.
+
+USO Y ALCANCE
+
+Cada descarga coloca los datos, las referencias de la app y el guion
+en un proyecto de RStudio con instalar.R, renv.lock y LEEME.txt. Si la
+descarga verifica la fuente y su historial, se incluye el archivo
+original con su contenido intacto. Cuando esos datos no están
+disponibles, se identifica expresamente la base analítica como punto
+de partida. Los proyectos antiguos pueden requerir volver a ejecutar
+el análisis. El guion informa qué componente difiere si la
+comprobación no coincide. La tolerancia numérica usada por
+all.equal es 1e-10.
+
+El panel Proyecto permite reproducir la sesión actual, sin descargar
+antes cada análisis. El orden registrado numera las carpetas de salida.
+Los Word conservan su contenido y numeración interna previa. Los
+análisis que comparten el mismo archivo y la misma preparación
+reutilizan la base preparada. Si la sesión usa más de una base o
+cambia la preparación, se reproduce cada estado verificable. El
+registro de la sesión se conserva en memoria hasta descargar el ZIP.
+
+En los gráficos ggplot verificados se compararon los datos de las
+capas, los tipos de geometría y las etiquetas. El rasterizado puede
+variar entre los procesos de R. Las pruebas de los mosaicos de
+asociaciones coincidieron píxel a píxel. La comparación de Word se
+hizo sobre word/document.xml para separar el contenido del embalaje
+del archivo .docx.
+
+VERIFICACIÓN CON DEPENDENCIAS INSTALADAS
+
+Pasaron los 14 archivos de pruebas ejecutados con dependencias
+instaladas. La repetición usó el registro de sesión real. Las pruebas unitarias
+de módulo conectan el mismo registrador que usa app.R y comprueban
+que la ejecución aporta una receta. Yupaq y Tariq comprueban sus
+recetas desde el servidor completo de la suite.
+
+INSTALACIÓN DESDE CERO
+
+Se probó en Linux (Ubuntu 24.04) con una biblioteca personal vacía, la
+caché de renv deshabilitada y acceso a cloud.r-project.org, siguiendo
+el LEEME de cada proyecto descargado desde la app.
+
+Hallazgos con la versión anterior de instalar.R:
+- Con R 4.6.2 no compilan Rcpp, vctrs, yaml, S7, isoband, data.table y
+  base64enc en las versiones fijadas, porque R 4.6 retiró funciones
+  internas que usan. Fallan 36 paquetes en total.
+- Con R 4.5.1, renv::restore() sin activar el proyecto instalaba en la
+  biblioteca personal. Tras renv::activate() el proyecto quedaba vacío y
+  analisis.R pedía volver a ejecutar instalar.R.
+- La sugerencia de la consola, renv::restore(), intenta los 159 paquetes
+  del lockfile, falla en arrow y no instala ninguno.
+- Instalar con renv 1.2.3 falla al ordenar haven y readr, por lo que se
+  usa el renv vigente y se registra su versión en el lockfile del
+  proyecto. Los paquetes del análisis conservan sus versiones.
+
+Cambios en R/puente_r.R:
+- instalar.R comprueba la serie de R del lockfile y se detiene con un
+  mensaje claro si no coincide.
+- renv::restore() instala en renv::paths$library(project = ".").
+- renv::record() registra la versión de renv usada antes de activar.
+- Los LEEME indican la versión de R, aclaran el paso 2 y explican el
+  aviso de paquetes no instalados. Las claves Tariq solo aparecen en la
+  sesión cuando incluye Tariq.
+
+Resultado con R 4.5.1: el proyecto de correlación (60 registros, 58
+completos) y el de sesión (correlación y descriptivos sobre el mismo
+Excel) instalaron 87 paquetes y mostraron ✔ coincide. Se generaron
+tabla.docx, figura.png y diagnostico.docx. n = 58, r = .692, p < .001.
+Pasaron tests/reproduccion_correlacion.R y tests/reproduccion_sesion.R.
+Windows y macOS siguen sin probar: allí las versiones fijadas no tienen
+binarios en CRAN y pueden requerir Rtools o las herramientas de Xcode.
+
+La fase de reproducción es el único alcance de esta entrega.

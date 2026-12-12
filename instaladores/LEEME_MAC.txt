@@ -1,0 +1,28 @@
+ALLQU AYLLU PARA MAC · CÓMO ABRIRLO
+
+1. Arrastre «Allqu Ayllu» a la carpeta Aplicaciones.
+2. Haga doble clic en «Allqu Ayllu».
+
+La primera vez, la Mac dirá que no puede verificar al desarrollador
+(Allqu Ayllu es gratuito y no tiene firma de Apple). Para permitirlo:
+   a. Pulse «OK» o «Listo» en ese aviso.
+   b. Abra  > Configuración del Sistema > Privacidad y seguridad.
+   c. Baje hasta el final y pulse «Abrir de todos modos» junto a Allqu Ayllu.
+   d. Escriba su contraseña de la Mac si se la pide.
+Esto se hace una sola vez.
+
+Si no tiene R, Allqu Ayllu le ofrecerá instalarlo (unos 100 MB). Siga los
+pasos del instalador de R y acepte todo.
+
+Luego se abre una ventana de Terminal: la primera vez descarga los paquetes
+(10 a 30 minutos) y después abre Allqu Ayllu en su navegador. Para cerrar
+Allqu Ayllu, cierre esa ventana de Terminal.
+
+Si la Mac dice que la aplicación «está dañada», abra Terminal y escriba:
+   xattr -cr "/Applications/Allqu Ayllu.app"
+y vuelva a abrirla.
+
+No necesita RStudio. Sus datos no salen de su computadora.
+
+Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic) bajo
+la dirección de Geraldo César Flores Suárez.
