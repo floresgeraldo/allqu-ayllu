@@ -1,5 +1,7 @@
 # Allqu Ayllu
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127572.svg)](https://doi.org/10.5281/zenodo.25127572)
+
 **Versión 1.2.0 · beta**
 
 Allqu Ayllu es una suite estadística gratuita y de código abierto para
@@ -99,7 +101,7 @@ Indique la versión, el programa y el análisis, y si puede, adjunte el proyecto
 
 Flores Suárez, G. C. (2026). *Allqu Ayllu: Suite estadística reproducible para
 la investigación en psicología y educación* (Versión 1.2.0) [Software].
-Zenodo. **[completar: DOI]**
+Zenodo. <https://doi.org/10.5281/zenodo.25127572>
 
 ## Licencia
 
