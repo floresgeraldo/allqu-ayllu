@@ -1,0 +1,1961 @@
+/* Allqu Ayllu · Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic) bajo la dirección de Geraldo César Flores Suárez. Licencia GPL-3. */
+/* Estilos originales de allqu acotados a su módulo. v1.0.0 */
+
+.suite-program-pane[data-program="allqu"] {
+  --allqu-azul: #315c7d;
+  --allqu-azul-oscuro: #203f59;
+  --allqu-verde: #20b89a;
+  --allqu-fondo: #f3f6f8;
+  --allqu-texto: #1f2933;
+}
+
+.suite-program-pane[data-program="allqu"] {
+  background:
+    radial-gradient(circle at top right, rgba(49, 92, 125, 0.08), transparent 32%),
+    var(--allqu-fondo);
+  color: var(--allqu-texto);
+}
+
+.suite-program-pane[data-program="allqu"] .navbar {
+  background: linear-gradient(100deg, var(--allqu-azul-oscuro), var(--allqu-azul)) !important;
+  box-shadow: 0 5px 20px rgba(32, 63, 89, 0.18);
+}
+
+.suite-program-pane[data-program="allqu"] .marca-allqu {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.suite-program-pane[data-program="allqu"] .marca-allqu small {
+  font-size: 0.82rem;
+  font-weight: 500;
+  opacity: 0.78;
+  letter-spacing: normal;
+}
+
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(49, 92, 125, 0.10);
+}
+
+.suite-program-pane[data-program="allqu"] .nav-pills .nav-link {
+  margin-bottom: 7px;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.suite-program-pane[data-program="allqu"] .nav-pills .nav-link:hover {
+  background: rgba(49, 92, 125, 0.08);
+  transform: translateX(2px);
+}
+
+.suite-program-pane[data-program="allqu"] .nav-pills .nav-link.active {
+  background: linear-gradient(100deg, var(--allqu-azul), #40799f);
+  box-shadow: 0 5px 14px rgba(49, 92, 125, 0.22);
+}
+
+.suite-program-pane[data-program="allqu"] .card {
+  border: 1px solid rgba(49, 92, 125, 0.06);
+  border-radius: 17px;
+  box-shadow: 0 8px 28px rgba(32, 63, 89, 0.08);
+  overflow: hidden;
+}
+
+.suite-program-pane[data-program="allqu"] .card-header {
+  font-weight: 750;
+  font-size: 1.05rem;
+  background: linear-gradient(180deg, #ffffff, #fbfcfd);
+  border-bottom: 1px solid #e9eef2;
+  padding: 15px 18px;
+}
+
+.suite-program-pane[data-program="allqu"] .card-body {
+  overflow-x: auto;
+}
+
+.suite-program-pane[data-program="allqu"] .control-superior,
+.suite-program-pane[data-program="allqu"] .hero-card {
+  border-top: 5px solid var(--allqu-azul);
+  margin-bottom: 18px;
+}
+
+.suite-program-pane[data-program="allqu"] .titulo-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suite-program-pane[data-program="allqu"] .paso-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: rgba(49, 92, 125, 0.10);
+  color: var(--allqu-azul);
+  font-weight: 800;
+}
+
+.suite-program-pane[data-program="allqu"] .nota-control {
+  margin-top: 4px;
+  color: #64727d;
+  font-size: 0.9rem;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-principal,
+.suite-program-pane[data-program="allqu"] .boton-secundario {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 30px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.suite-program-pane[data-program="allqu"] .btn-primary {
+  background: linear-gradient(100deg, var(--allqu-azul), #40799f);
+  border: 0;
+  box-shadow: 0 5px 13px rgba(49, 92, 125, 0.20);
+}
+
+.suite-program-pane[data-program="allqu"] .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 17px rgba(49, 92, 125, 0.26);
+}
+
+.suite-program-pane[data-program="allqu"] .btn-outline-secondary {
+  border-color: #9aabb5;
+  color: #687983;
+}
+
+.suite-program-pane[data-program="allqu"] .tarjeta-destacada {
+  border-left: 6px solid var(--allqu-verde);
+}
+
+.suite-program-pane[data-program="allqu"] .recomendacion-card {
+  background: linear-gradient(135deg, #eef7ff, #f8fcff);
+  border-left: 6px solid var(--allqu-azul);
+}
+
+.suite-program-pane[data-program="allqu"] .alert {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.suite-program-pane[data-program="allqu"] .alerta-compacta {
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.suite-program-pane[data-program="allqu"] .mensaje-inicial {
+  padding: 12px 20px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(49, 92, 125, 0.08), rgba(32, 184, 154, 0.08));
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-navegable {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-navegable table,
+.suite-program-pane[data-program="allqu"] .card table {
+  white-space: nowrap;
+  min-width: 680px;
+}
+
+.suite-program-pane[data-program="allqu"] .nav-tabs {
+  padding: 8px 10px 0 10px;
+  background: #f8fafb;
+}
+
+.suite-program-pane[data-program="allqu"] .nav-tabs .nav-link {
+  font-weight: 700;
+  border: 0;
+  border-radius: 9px 9px 0 0;
+  color: #536572;
+}
+
+.suite-program-pane[data-program="allqu"] .nav-tabs .nav-link.active {
+  color: var(--allqu-azul);
+  background: white;
+  border-bottom: 3px solid var(--allqu-verde);
+}
+
+.suite-program-pane[data-program="allqu"] .dataTables_wrapper {
+  width: 100%;
+}
+
+.suite-program-pane[data-program="allqu"] .dataTables_scrollBody {
+  border-bottom: 0 !important;
+}
+
+.suite-program-pane[data-program="allqu"] table.dataTable thead th {
+  background: #edf3f6;
+  color: #314653;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.suite-program-pane[data-program="allqu"] table.dataTable tbody tr:hover {
+  background: #eff8f6 !important;
+}
+
+.suite-program-pane[data-program="allqu"] .card h5 {
+  margin-top: 14px;
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqu"] .card ul {
+  padding-left: 21px;
+}
+
+.suite-program-pane[data-program="allqu"] .card li {
+  margin-bottom: 8px;
+  line-height: 1.48;
+}
+
+.suite-program-pane[data-program="allqu"] .texto-interpretacion {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+@media (max-width: 991px) {
+  .suite-program-pane[data-program="allqu"] .boton-principal,
+.suite-program-pane[data-program="allqu"] .boton-secundario {
+    margin-top: 5px;
+  }
+
+  .suite-program-pane[data-program="allqu"] .marca-allqu small {
+    display: none;
+  }
+
+  .suite-program-pane[data-program="allqu"] .card table {
+    min-width: 600px;
+  }
+}
+
+
+.suite-program-pane[data-program="allqu"] .sidebar .alert {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   V0.7. ESPACIO DE TRABAJO, PANELES FLOTANTES Y AMPLIACIÓN
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .main,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main {
+  min-width: 0;
+  width: 100%;
+}
+
+.suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .main > .container-fluid,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main > .container-fluid {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 22px 28px 70px 28px;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual {
+  position: sticky;
+  top: 8px;
+  z-index: 900;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 22px 0;
+  padding: 15px 18px;
+  border: 1px solid rgba(49, 92, 125, 0.10);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(32, 63, 89, 0.10);
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual p {
+  margin: 3px 0 0 0;
+  color: #62727d;
+  font-size: 0.94rem;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-flotante-config {
+  flex: 0 0 auto;
+  border-radius: 11px;
+  padding: 10px 18px;
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config {
+  position: fixed;
+  top: 0;
+  right: -430px;
+  z-index: 2100;
+  width: min(410px, 92vw);
+  height: 100vh;
+  padding: 25px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-left: 1px solid rgba(49, 92, 125, 0.12);
+  box-shadow: -18px 0 50px rgba(18, 39, 55, 0.22);
+  transition: right 0.24s ease;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config.drawer-abierto {
+  right: 0;
+}
+
+
+.suite-program-pane[data-program="allqu"] .drawer-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e7edf1;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-cabecera h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.suite-program-pane[data-program="allqu"] .cerrar-drawer {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #eef3f6;
+  color: #344955;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.suite-program-pane[data-program="allqu"] .cerrar-drawer:hover {
+  background: #dde8ed;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config .form-group {
+  margin-bottom: 20px;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config .btn {
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqu"] .card-seccion {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.suite-program-pane[data-program="allqu"] .card-grafico {
+  overflow: visible;
+}
+
+.suite-program-pane[data-program="allqu"] .card-grafico .card-body {
+  overflow: visible;
+}
+
+.suite-program-pane[data-program="allqu"] .cabecera-card-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-ampliar {
+  flex: 0 0 auto;
+  border: 1px solid #a8b9c3;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #45606f;
+  font-weight: 700;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-ampliar:hover {
+  background: #edf4f7;
+  color: #203f59;
+}
+
+.suite-program-pane[data-program="allqu"] .card-pantalla-completa {
+  position: fixed !important;
+  inset: 12px !important;
+  z-index: 3000 !important;
+  height: calc(100vh - 24px) !important;
+  width: calc(100vw - 24px) !important;
+  margin: 0 !important;
+  overflow: auto !important;
+  background: white !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.32) !important;
+}
+
+.suite-program-pane[data-program="allqu"] .card-pantalla-completa .card-body {
+  min-height: calc(100vh - 90px);
+  overflow: auto !important;
+}
+
+.suite-program-pane[data-program="allqu"] .card-pantalla-completa .shiny-plot-output {
+  min-height: 75vh !important;
+  height: 75vh !important;
+}
+
+.suite-program-pane[data-program="allqu"] .sin-scroll {
+  overflow: hidden !important;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-ayuda {
+  margin-top: 12px;
+  padding: 18px 22px;
+  border-top: 1px solid #e9eef2;
+  background: linear-gradient(135deg, #fafcfd, #f4f8fa);
+}
+
+.suite-program-pane[data-program="allqu"] .shiny-plot-output {
+  width: 100% !important;
+  min-height: 420px;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-navegable {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-navegable table {
+  min-width: max-content;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.suite-program-pane[data-program="allqu"] .dataTables_wrapper .dataTables_scroll {
+  width: 100%;
+}
+
+.suite-program-pane[data-program="allqu"] .dataTables_scrollBody {
+  min-height: 260px;
+  max-height: 62vh !important;
+}
+
+
+.suite-program-pane[data-program="allqu"] .drawer-config.drawer-abierto {
+  z-index: 2101;
+}
+
+@media (min-width: 1200px) {
+  .suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .main > .container-fluid,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main > .container-fluid {
+    padding-left: 38px;
+    padding-right: 38px;
+  }
+}
+
+@media (max-width: 767px) {
+  .suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .main > .container-fluid,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main > .container-fluid {
+    padding: 14px 12px 50px 12px;
+  }
+
+  .suite-program-pane[data-program="allqu"] .barra-contextual {
+    position: static;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .suite-program-pane[data-program="allqu"] .boton-flotante-config {
+    width: 100%;
+  }
+
+  .suite-program-pane[data-program="allqu"] .card-pantalla-completa {
+    inset: 4px !important;
+    width: calc(100vw - 8px) !important;
+    height: calc(100vh - 8px) !important;
+  }
+}
+
+
+/* =========================================================
+   V0.8. CONTENIDO VERTICAL SIN RECORTES
+   ========================================================= */
+
+/* Las tarjetas deben crecer según su contenido, no actuar como paneles fill */
+.suite-program-pane[data-program="allqu"] .card-seccion {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.suite-program-pane[data-program="allqu"] .card-seccion > .card-body,
+.suite-program-pane[data-program="allqu"] .card-seccion .card-body {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Evita que bslib reparta o comprima verticalmente los resultados */
+.suite-program-pane[data-program="allqu"] .bslib-grid,
+.suite-program-pane[data-program="allqu"] .layout-column-wrap {
+  align-items: start !important;
+}
+
+.suite-program-pane[data-program="allqu"] .shiny-bound-output.shiny-plot-output {
+  display: block !important;
+  width: 100% !important;
+  min-height: 620px !important;
+  height: 620px !important;
+  overflow: visible !important;
+}
+
+/* Gráficos principales aún más altos */
+.suite-program-pane[data-program="allqu"] .card-grafico .shiny-plot-output {
+  min-height: 680px !important;
+  height: 680px !important;
+}
+
+/* La página completa hace scroll; no las tarjetas */
+.suite-program-pane[data-program="allqu"],
+.suite-program-pane[data-program="allqu"] {
+  min-height: 100%;
+  height: auto !important;
+  overflow-y: auto !important;
+}
+
+.suite-program-pane[data-program="allqu"] .bslib-page-sidebar,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout,
+.suite-program-pane[data-program="allqu"] .bslib-page-fill {
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .main,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main,
+.suite-program-pane[data-program="allqu"] .bslib-page-fill > .main {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Evita recortes dentro de conditionalPanel */
+/* v1.2.0: sin display:block. Desde Shiny 1.15 los paneles condicionales se
+   ocultan con una clase CSS y esta regla los volvía siempre visibles. */
+.suite-program-pane[data-program="allqu"] .shiny-panel-conditional {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Las tablas pueden desplazarse horizontalmente, pero no comprimir la página */
+.suite-program-pane[data-program="allqu"] .tabla-navegable {
+  display: block;
+  overflow-x: auto;
+  overflow-y: visible;
+  max-height: none;
+}
+
+/* En pantalla completa el gráfico sí ocupa el viewport */
+.suite-program-pane[data-program="allqu"] .card-pantalla-completa .shiny-plot-output {
+  min-height: calc(100vh - 130px) !important;
+  height: calc(100vh - 130px) !important;
+}
+
+@media (max-width: 900px) {
+  .suite-program-pane[data-program="allqu"] .shiny-bound-output.shiny-plot-output,
+.suite-program-pane[data-program="allqu"] .card-grafico .shiny-plot-output {
+    min-height: 500px !important;
+    height: 500px !important;
+  }
+}
+
+
+/* =========================================================
+   V0.9. ASISTENTE EDUCATIVO EN VENTANA ADICIONAL
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-ayuda {
+  border: 1px solid rgba(32, 184, 154, 0.45);
+  border-radius: 9px;
+  background: rgba(32, 184, 154, 0.08);
+  color: #147c69;
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-ayuda:hover,
+.suite-program-pane[data-program="allqu"] .boton-ayuda:focus {
+  background: rgba(32, 184, 154, 0.16);
+  color: #0d6757;
+  border-color: rgba(32, 184, 154, 0.70);
+}
+
+.suite-program-pane[data-program="allqu"] .guia-visual-modal {
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.suite-program-pane[data-program="allqu"] .guia-visual-modal h4 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  color: var(--allqu-azul-oscuro);
+  font-weight: 800;
+}
+
+.suite-program-pane[data-program="allqu"] .guia-introduccion {
+  padding: 15px 17px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(49, 92, 125, 0.08),
+    rgba(32, 184, 154, 0.08)
+  );
+}
+
+.suite-program-pane[data-program="allqu"] .guia-evidencia,
+.suite-program-pane[data-program="allqu"] .guia-precaucion {
+  padding: 14px 17px;
+  border-radius: 12px;
+}
+
+.suite-program-pane[data-program="allqu"] .guia-evidencia {
+  background: #eef9f6;
+  border-left: 5px solid var(--allqu-verde);
+}
+
+.suite-program-pane[data-program="allqu"] .guia-precaucion {
+  background: #fff8e8;
+  border-left: 5px solid #e8a53c;
+}
+
+.suite-program-pane[data-program="allqu"] .guia-visual-modal li {
+  margin-bottom: 9px;
+}
+
+.suite-program-pane[data-program="allqu"] .modal-dialog.modal-lg {
+  max-width: min(900px, 94vw);
+}
+
+.suite-program-pane[data-program="allqu"] .modal-content {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(20, 42, 57, 0.32);
+  overflow: hidden;
+}
+
+.suite-program-pane[data-program="allqu"] .modal-header {
+  background: linear-gradient(100deg, var(--allqu-azul-oscuro), var(--allqu-azul));
+  color: white;
+  border: 0;
+}
+
+.suite-program-pane[data-program="allqu"] .modal-title {
+  font-weight: 800;
+}
+
+.suite-program-pane[data-program="allqu"] .modal-footer {
+  background: #f8fafb;
+}
+
+@media (max-width: 800px) {
+  .suite-program-pane[data-program="allqu"] .cabecera-card-flex {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .suite-program-pane[data-program="allqu"] .cabecera-acciones {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+
+/* =========================================================
+   V1.0. ALERTAS DE COMBINACIÓN DE VARIABLES
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .alerta-ruta {
+  margin-top: 6px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config .alerta-ruta {
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   V1.2. TABLAS APA Y DECISIONES ANALÍTICAS
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .tabla-apa table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-apa table thead {
+  border-top: 2px solid #263746;
+  border-bottom: 1px solid #263746;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-apa table tbody {
+  border-bottom: 2px solid #263746;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-apa table th,
+.suite-program-pane[data-program="allqu"] .tabla-apa table td {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-apa table th {
+  background: transparent !important;
+  font-weight: 700;
+  text-align: center;
+}
+
+.suite-program-pane[data-program="allqu"] .tabla-apa table td:first-child,
+.suite-program-pane[data-program="allqu"] .tabla-apa table th:first-child {
+  text-align: left;
+}
+
+.suite-program-pane[data-program="allqu"] .titulo-apa {
+  margin: 4px 0 14px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.suite-program-pane[data-program="allqu"] .nota-apa {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #52636f;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config .shiny-options-group {
+  margin-bottom: 18px;
+}
+
+.suite-program-pane[data-program="allqu"] .drawer-config .selectize-control {
+  margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   V1.3. ORIENTACIÓN, NAVEGACIÓN Y ESTADO INICIAL
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .cabecera-allqu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-procesos {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.suite-program-pane[data-program="allqu"] .tarjeta-inicial {
+  min-height: 360px;
+  margin: 34px auto;
+  padding: 58px 34px;
+  max-width: 860px;
+  border: 1px solid rgba(49, 92, 125, 0.16);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+  box-shadow: 0 18px 42px rgba(31, 55, 71, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.suite-program-pane[data-program="allqu"] .tarjeta-inicial-icono {
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+.suite-program-pane[data-program="allqu"] .tarjeta-inicial h3 {
+  margin-bottom: 8px;
+}
+
+.suite-program-pane[data-program="allqu"] .tarjeta-inicial p {
+  color: #5e6d78;
+  font-size: 1.04rem;
+}
+
+.suite-program-pane[data-program="allqu"] .flujo-mini {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  color: #315C7D;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .suite-program-pane[data-program="allqu"] .cabecera-allqu {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .suite-program-pane[data-program="allqu"] .boton-procesos {
+    width: 100%;
+  }
+
+  .suite-program-pane[data-program="allqu"] .tarjeta-inicial {
+    min-height: 300px;
+    padding: 38px 20px;
+  }
+}
+
+
+/* =========================================================
+   CORRECCIÓN DEL BOTÓN «PROCESOS DE ANÁLISIS»
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .boton-procesos {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-procesos:hover,
+.suite-program-pane[data-program="allqu"] .boton-procesos:focus-visible {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  color: #ffffff !important;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-procesos:active {
+  background-color: rgba(255, 255, 255, 0.26) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Respaldo por si la versión instalada de bslib no expone
+   el botón nativo mediante una clase reconocible. */
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout.sidebar-abierta-manual > .sidebar,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout.sidebar-abierta-manual > aside.sidebar {
+  display: block !important;
+  transform: translateX(0) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 760px) {
+  .suite-program-pane[data-program="allqu"] .boton-procesos {
+    width: auto !important;
+    align-self: flex-start;
+  }
+}
+
+/* =========================================================
+   V1.4. EXPORTACIÓN Y DICCIONARIO
+   ========================================================= */
+
+.suite-program-pane[data-program="allqu"] .barra-exportacion {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-exportacion .shiny-download-link {
+  text-decoration: none;
+}
+
+.suite-program-pane[data-program="allqu"] #shiny-tab-importar .dataTables_wrapper input {
+  min-width: 120px;
+}
+
+.suite-program-pane[data-program="allqu"] .boton-procesos {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+}
+.suite-program-pane[data-program="allqu"] .boton-procesos:hover,
+.suite-program-pane[data-program="allqu"] .boton-procesos:focus {
+  background: rgba(255,255,255,.16) !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+.suite-program-pane[data-program="allqu"] .boton-procesos:active {
+  background: rgba(255,255,255,.26) !important;
+  color: #fff !important;
+}
+
+/* =========================================================
+   V1.5.1. INTERFAZ COMPACTA Y AYUDA PROGRESIVA
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .card-seccion {
+  margin-bottom: 0.9rem;
+}
+
+.suite-program-pane[data-program="allqu"] .card-header {
+  padding: 11px 15px;
+}
+
+.suite-program-pane[data-program="allqu"] .card-body {
+  padding: 0.9rem 1rem;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual {
+  margin-bottom: 0.85rem;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual h2 {
+  margin-bottom: 0.15rem;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual p {
+  margin-bottom: 0;
+  line-height: 1.35;
+}
+
+.suite-program-pane[data-program="allqu"] .form-group,
+.suite-program-pane[data-program="allqu"] .mb-3 {
+  margin-bottom: 0.65rem !important;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable {
+  background: #ffffff;
+  border: 1px solid rgba(49, 92, 125, 0.12);
+  border-radius: 12px;
+  margin: 0 0 0.85rem 0;
+  box-shadow: 0 3px 12px rgba(32, 63, 89, 0.04);
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable summary {
+  cursor: pointer;
+  padding: 0.68rem 0.9rem;
+  font-weight: 700;
+  color: var(--allqu-azul);
+  list-style: none;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable summary::-webkit-details-marker {
+  display: none;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable summary::after {
+  content: "＋";
+  float: right;
+  font-weight: 700;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable[open] summary::after {
+  content: "−";
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-contenido {
+  padding: 0 0.95rem 0.8rem 0.95rem;
+  font-size: 0.93rem;
+  line-height: 1.48;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-contenido p:last-child,
+.suite-program-pane[data-program="allqu"] .ayuda-contenido ul:last-child {
+  margin-bottom: 0;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-interna {
+  margin-top: 0.2rem;
+  box-shadow: none;
+}
+
+.suite-program-pane[data-program="allqu"] .campo-vacio-intencional {
+  color: #71808a;
+  font-size: 0.88rem;
+  padding-top: 2rem;
+}
+
+.suite-program-pane[data-program="allqu"] .lema-allqu {
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.9rem 1rem;
+  border-left: 5px solid var(--allqu-verde);
+  background: rgba(32, 184, 154, 0.08);
+  border-radius: 10px;
+}
+
+/* v1.5.3: caracterización más evidente y compacta */
+.suite-program-pane[data-program="allqu"] .selector-representa {
+  padding: .65rem .8rem .35rem;
+  border: 1px solid #d7dee5;
+  border-radius: .55rem;
+  background: #f8fafb;
+}
+.suite-program-pane[data-program="allqu"] .selector-representa .shiny-options-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .9rem;
+}
+.suite-program-pane[data-program="allqu"] .selector-representa .radio-inline {
+  margin-left: 0 !important;
+  white-space: nowrap;
+}
+.suite-program-pane[data-program="allqu"] .btn-anular-caracterizacion { white-space: nowrap; }
+
+/* =========================================================
+   V1.5.3. LÓGICA VISUAL DE GESTOR Y MENOR CARGA COGNITIVA
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] {
+  background: #f5f7f9;
+}
+
+.suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .main > .container-fluid,
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .main > .container-fluid {
+  padding: 16px 20px 52px 20px;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual-ligera,
+.suite-program-pane[data-program="allqu"] .barra-contextual {
+  position: relative;
+  top: auto;
+  padding: 10px 2px 12px;
+  margin-bottom: 10px;
+  border: 0;
+  border-bottom: 1px solid #dfe6eb;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.suite-program-pane[data-program="allqu"] .barra-contextual h2 {
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+}
+
+.suite-program-pane[data-program="allqu"] .card,
+.suite-program-pane[data-program="allqu"] .card-seccion {
+  border: 1px solid #dfe6eb;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(32, 63, 89, 0.045);
+}
+
+.suite-program-pane[data-program="allqu"] .card:hover {
+  box-shadow: 0 3px 11px rgba(32, 63, 89, 0.065);
+}
+
+.suite-program-pane[data-program="allqu"] .card-header {
+  min-height: 46px;
+  padding: 10px 14px;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.suite-program-pane[data-program="allqu"] .card-body {
+  padding: 0.78rem 0.9rem;
+}
+
+.suite-program-pane[data-program="allqu"] .card-gestor {
+  margin-bottom: 10px;
+}
+
+.suite-program-pane[data-program="allqu"] .instruccion-inline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding: 8px 11px;
+  border-left: 3px solid var(--allqu-azul);
+  border-radius: 7px;
+  background: #eef5fb;
+  color: #415767;
+  font-size: 0.91rem;
+}
+
+.suite-program-pane[data-program="allqu"] .instruccion-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--allqu-azul);
+  color: white;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-control-compacto {
+  height: 100%;
+  padding: 10px 11px;
+  border: 1px solid #e2e8ed;
+  border-radius: 9px;
+  background: #fafbfc;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-control-compacto h5 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+}
+
+.suite-program-pane[data-program="allqu"] .lista-variables-pendientes {
+  max-height: 232px;
+  overflow-y: auto;
+  padding: 7px 9px;
+  border: 1px solid #d8e0e6;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqu"] .lista-variables-pendientes .checkbox {
+  margin: 0 0 4px;
+}
+
+.suite-program-pane[data-program="allqu"] .lista-variables-pendientes label {
+  display: block;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+.suite-program-pane[data-program="allqu"] .lista-variables-pendientes label:hover {
+  background: #eef5fb;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-control-compacto .shiny-options-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-control-compacto .radio {
+  margin: 0;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-control-compacto .radio label {
+  display: block;
+  padding: 7px 8px;
+  border: 1px solid #dbe3e8;
+  border-radius: 7px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.suite-program-pane[data-program="allqu"] .bloque-control-compacto .radio label:hover {
+  border-color: #9db7ca;
+  background: #f3f8fc;
+}
+
+.suite-program-pane[data-program="allqu"] .fila-acciones-compacta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-inline {
+  margin: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-inline summary {
+  padding: 7px 9px;
+  font-size: 0.88rem;
+}
+
+.suite-program-pane[data-program="allqu"] .contador-variables {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eaf6ee;
+  color: #27763d;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.suite-program-pane[data-program="allqu"] .estado-vacio-compacto,
+.suite-program-pane[data-program="allqu"] .estado-completo-compacto {
+  padding: 12px;
+  border-radius: 8px;
+  color: #667681;
+  background: #f4f6f8;
+  text-align: center;
+  font-size: 0.89rem;
+}
+
+.suite-program-pane[data-program="allqu"] .estado-completo-compacto {
+  color: #26733c;
+  background: #edf8f0;
+}
+
+.suite-program-pane[data-program="allqu"] .fila-botones-derecha {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.suite-program-pane[data-program="allqu"] .herramienta-avanzada {
+  margin: 12px 0 0;
+  border-top: 1px solid #dfe6eb;
+  color: #4b6170;
+}
+
+.suite-program-pane[data-program="allqu"] .herramienta-avanzada > summary {
+  cursor: pointer;
+  padding: 12px 3px;
+  font-weight: 700;
+  color: var(--allqu-azul);
+}
+
+.suite-program-pane[data-program="allqu"] .herramienta-avanzada-contenido {
+  padding: 4px 2px 14px;
+}
+
+.suite-program-pane[data-program="allqu"] .campo-vacio-intencional {
+  padding: 10px;
+  border: 1px dashed #d8e0e6;
+  border-radius: 7px;
+  background: #fff;
+  color: #788690;
+  font-size: 0.86rem;
+}
+
+/* Ayuda disponible, pero fuera del primer plano */
+.suite-program-pane[data-program="allqu"] .ayuda-plegable:not([open]) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable:not([open]) summary {
+  color: #627887;
+}
+
+/* Tablas con mayor sensación de aplicación de escritorio */
+.suite-program-pane[data-program="allqu"] .dataTables_wrapper .dataTables_filter input,
+.suite-program-pane[data-program="allqu"] .dataTables_wrapper .dataTables_length select {
+  border: 1px solid #ced8df;
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+
+.suite-program-pane[data-program="allqu"] table.dataTable thead th {
+  background: #f2f5f7;
+  border-bottom: 1px solid #d9e1e7 !important;
+}
+
+.suite-program-pane[data-program="allqu"] table.dataTable tbody td {
+  vertical-align: middle;
+}
+
+.suite-program-pane[data-program="allqu"] .btn-anular-caracterizacion {
+  padding: 3px 8px;
+  font-size: 0.78rem;
+}
+
+/* Reduce el apilamiento visual en los demás módulos */
+.suite-program-pane[data-program="allqu"] .card-seccion + .card-seccion {
+  margin-top: 0;
+}
+
+.suite-program-pane[data-program="allqu"] .recomendacion-card,
+.suite-program-pane[data-program="allqu"] .tarjeta-destacada {
+  border-left-width: 4px;
+}
+
+@media (max-width: 900px) {
+  .suite-program-pane[data-program="allqu"] .bloque-control-compacto .shiny-options-group {
+    grid-template-columns: 1fr;
+  }
+
+  .suite-program-pane[data-program="allqu"] .fila-acciones-compacta,
+.suite-program-pane[data-program="allqu"] .fila-botones-derecha {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================
+   ALLQU v1.6. interfaz de madurez
+   ========================================================== */
+
+.suite-program-pane[data-program="allqu"] .estadisticos-adicionales {
+  border-left: 4px solid #71879a;
+  background: #f7f9fb;
+}
+
+.suite-program-pane[data-program="allqu"] .verificacion-final {
+  border-left: 4px solid #315c7d;
+  background: #f6f9fc;
+}
+
+.suite-program-pane[data-program="allqu"] .checklist-exportacion .form-group,
+.suite-program-pane[data-program="allqu"] .checklist-exportacion .form-check {
+  margin-bottom: .35rem;
+}
+
+.suite-program-pane[data-program="allqu"] .card-seccion {
+  margin-bottom: .85rem;
+}
+
+.suite-program-pane[data-program="allqu"] .card-seccion .card-header {
+  padding: .65rem .9rem;
+}
+
+.suite-program-pane[data-program="allqu"] .card-seccion .card-body {
+  padding: .8rem .95rem;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable {
+  margin-bottom: .7rem;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-plegable > summary {
+  padding: .62rem .8rem;
+}
+
+.suite-program-pane[data-program="allqu"] .ayuda-contenido {
+  padding: .75rem .9rem;
+}
+
+.suite-program-pane[data-program="allqu"] .lista-variables-pendientes {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid #d9e1e8;
+  border-radius: .45rem;
+  padding: .55rem .7rem;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqu"] .card-gestor .form-check {
+  margin-bottom: .25rem;
+}
+
+@media (min-width: 992px) {
+  .suite-program-pane[data-program="allqu"] .card-gestor .card-body {
+    padding: .75rem 1rem;
+  }
+}
+
+/* Tablas múltiples de correlación. Allqu v1.6.1 */
+.suite-program-pane[data-program="allqu"] .bloque-tabla-apa + .bloque-tabla-apa {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d9e1e7;
+}
+.suite-program-pane[data-program="allqu"] .tabla-apa-multiple {
+  width: max-content;
+  min-width: 100%;
+  margin-bottom: .35rem;
+}
+.suite-program-pane[data-program="allqu"] .tabla-apa-multiple th,
+.suite-program-pane[data-program="allqu"] .tabla-apa-multiple td {
+  padding: .45rem .65rem;
+  white-space: nowrap;
+  text-align: center;
+}
+.suite-program-pane[data-program="allqu"] .tabla-apa-multiple th:first-child,
+.suite-program-pane[data-program="allqu"] .tabla-apa-multiple td:first-child {
+  text-align: left;
+}
+
+/* ==========================================================
+   ALLQU v1.7. bienvenida, sugerencias y tablas APA
+   ========================================================== */
+.suite-program-pane[data-program="allqu"] .bienvenida-allqu { font-size: 1rem; line-height: 1.55; }
+.suite-program-pane[data-program="allqu"] .lista-check-bienvenida { list-style: none; padding-left: 0; margin: 1rem 0; }
+.suite-program-pane[data-program="allqu"] .lista-check-bienvenida li { margin: .55rem 0; }
+.suite-program-pane[data-program="allqu"] .lista-check-bienvenida li::before { content: "✓"; font-weight: 700; margin-right: .65rem; color: #315C7D; }
+.suite-program-pane[data-program="allqu"] .texto-preferencia { font-size: .82rem; line-height: 1.35; }
+.suite-program-pane[data-program="allqu"] .sugerencia-breve { border-left: 4px solid #315C7D; padding: .7rem .9rem; margin: .65rem 0; background: #f6f9fb; }
+.suite-program-pane[data-program="allqu"] .sugerencia-breve p { margin: .35rem 0; }
+.suite-program-pane[data-program="allqu"] .sugerencia-breve small { color: #5e6a72; }
+.suite-program-pane[data-program="allqu"] .borde-suave { border: 1px solid #d9e1e6; }
+
+/* APA 7: línea superior, línea bajo el encabezado y línea final */
+.suite-program-pane[data-program="allqu"] .table { border-collapse: collapse !important; }
+.suite-program-pane[data-program="allqu"] .table > :not(caption) > * > * { border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; }
+.suite-program-pane[data-program="allqu"] .table thead tr { border-top: 1.5px solid #222 !important; border-bottom: 1px solid #222 !important; }
+.suite-program-pane[data-program="allqu"] .table tbody tr:last-child { border-bottom: 1.5px solid #222 !important; }
+.suite-program-pane[data-program="allqu"] .table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-accent-bg: transparent !important; }
+
+/* Cumplimiento de supuestos e interpretación. v1.7.2 */
+.suite-program-pane[data-program="allqu"] .estado-supuesto { font-weight: 700; white-space: nowrap; }
+.suite-program-pane[data-program="allqu"] .estado-verde { color: #198754; }
+.suite-program-pane[data-program="allqu"] .estado-amarillo { color: #b7791f; }
+.suite-program-pane[data-program="allqu"] .estado-rojo { color: #c0392b; }
+.suite-program-pane[data-program="allqu"] .resumen-supuestos { padding: .85rem 1rem; border-radius: 10px; margin-bottom: .8rem; }
+.suite-program-pane[data-program="allqu"] .resumen-verde { background: #edf8f1; border-left: 5px solid #198754; }
+.suite-program-pane[data-program="allqu"] .resumen-amarillo { background: #fff8e6; border-left: 5px solid #d69e2e; }
+.suite-program-pane[data-program="allqu"] .resumen-rojo { background: #fff0ef; border-left: 5px solid #c0392b; }
+.suite-program-pane[data-program="allqu"] .tabla-cumplimiento th,
+.suite-program-pane[data-program="allqu"] .tabla-interpretacion th { vertical-align: bottom; }
+.suite-program-pane[data-program="allqu"] .tabla-cumplimiento td,
+.suite-program-pane[data-program="allqu"] .tabla-interpretacion td { vertical-align: top; }
+.suite-program-pane[data-program="allqu"] .nota-supuestos { margin-top: .65rem; font-size: .92rem; color: #5b6470; }
+
+/* Proyecto Allqu v1.7.3 */
+.suite-program-pane[data-program="allqu"] .espacio-control-proyecto { height: .45rem; }
+.suite-program-pane[data-program="allqu"] #abrir_proyecto_progress { margin-top: .25rem; }
+
+/* Allqu v1.8 */
+.suite-program-pane[data-program="allqu"] .procedimiento-r pre {
+  margin: 0;
+  padding: .9rem 1rem;
+  border-radius: .5rem;
+  background: #f5f7fa;
+  overflow-x: auto;
+}
+.suite-program-pane[data-program="allqu"] .procedimiento-r code { font-size: .9rem; }
+
+
+/* Detalle transversal de supuestos. v1.9 experimental */
+.suite-program-pane[data-program="allqu"] .detalle-supuestos-panel { margin-top: 1rem; border-top: 1px solid rgba(49,92,125,.18); padding-top: .75rem; }
+.suite-program-pane[data-program="allqu"] .detalle-supuestos-panel > summary { cursor: pointer; font-weight: 700; color: #315C7D; }
+.suite-program-pane[data-program="allqu"] .detalle-supuestos-contenido { padding-top: 1rem; }
+.suite-program-pane[data-program="allqu"] .detalle-supuesto-card { border: 1px solid #d8e0e7; border-left-width: 6px; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; background: #fff; }
+.suite-program-pane[data-program="allqu"] .detalle-supuesto-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .75rem; }
+.suite-program-pane[data-program="allqu"] .detalle-supuesto-estado { font-size: .85rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: #eef3f7; white-space: nowrap; }
+.suite-program-pane[data-program="allqu"] .detalle-supuesto-card dl { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: .35rem 1rem; margin-bottom: .5rem; }
+.suite-program-pane[data-program="allqu"] .detalle-supuesto-card dt { color: #315C7D; }
+.suite-program-pane[data-program="allqu"] .detalle-supuesto-card dd { margin-bottom: .35rem; }
+.suite-program-pane[data-program="allqu"] .detalle-estado-verde { border-left-color: #2e7d32; }
+.suite-program-pane[data-program="allqu"] .detalle-estado-amarillo { border-left-color: #b7791f; }
+.suite-program-pane[data-program="allqu"] .detalle-estado-rojo { border-left-color: #b42318; }
+.suite-program-pane[data-program="allqu"] .detalle-estado-neutro { border-left-color: #6c757d; }
+.suite-program-pane[data-program="allqu"] .boton-detalle-supuesto { margin-top: .5rem; }
+.suite-program-pane[data-program="allqu"] .tabla-detalle-supuesto { margin-top: .5rem; }
+@media (max-width: 700px) {
+  .suite-program-pane[data-program="allqu"] .detalle-supuesto-card dl { grid-template-columns: 1fr; }
+  .suite-program-pane[data-program="allqu"] .detalle-supuesto-card dt { margin-top: .35rem; }
+  .suite-program-pane[data-program="allqu"] .detalle-supuesto-cabecera { flex-direction: column; }
+}
+
+
+/* Informe de diagnóstico metodológico v1.9 */
+.suite-program-pane[data-program="allqu"] .opciones-informe-diagnostico {
+  margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #d8e3ec;
+  display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center;
+}
+.suite-program-pane[data-program="allqu"] .opciones-informe-diagnostico .form-group { margin-bottom: 0; }
+.suite-program-pane[data-program="allqu"] .opciones-informe-diagnostico .btn { white-space: normal; }
+
+
+/* v1.0.0: selector de variables siempre visible */
+.suite-program-pane .lista-variables-pendientes .selectize-control {
+  display: block !important;
+  width: 100% !important;
+  min-height: 42px;
+}
+.suite-program-pane .lista-variables-pendientes .selectize-input {
+  min-height: 42px;
+  border: 1px solid #D7E1E8;
+  border-radius: 9px;
+  background: #fff;
+}
+
+
+/* =========================================================
+   v1.0.0. estabilización de navegación/scroll
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .bslib-sidebar-layout > .sidebar,
+.suite-program-pane[data-program="allqu"] .bslib-page-sidebar > .sidebar {
+  max-height: calc(100vh - 150px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+.suite-program-pane[data-program="allqu"] .boton-inicial-config {
+  margin: 14px 0 4px;
+  min-width: 190px;
+}
+.suite-program-pane[data-program="allqu"] .barra-contextual .boton-flotante-config {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+/* =========================================================
+   v1.0.0. drawers de selección realmente utilizables
+   La cabecera global de la suite ocupa la parte superior del viewport.
+   El drawer empieza debajo de ella y su propia cabecera queda sticky.
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .drawer-config {
+  top: var(--suite-drawer-top, 142px) !important;
+  height: calc(100vh - var(--suite-drawer-top, 142px)) !important;
+  max-height: calc(100vh - var(--suite-drawer-top, 142px)) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  z-index: 2500 !important;
+  padding-top: 0 !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-cabecera {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  margin: 0 -25px 18px !important;
+  padding: 16px 25px 14px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 0 rgba(35,79,115,.12);
+}
+.suite-program-pane[data-program="allqu"] .cerrar-drawer {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  flex: 0 0 auto;
+}
+.suite-program-pane[data-program="allqu"] .drawer-config .form-group,
+.suite-program-pane[data-program="allqu"] .drawer-config .shiny-input-container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-config .selectize-control {
+  z-index: 4;
+}
+
+
+/* =========================================================
+   v1.0.0. selector lateral estable
+   El drawer es un panel derecho fijo bajo el shell común.
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .drawer-config {
+  position: fixed !important;
+  top: var(--suite-drawer-top, 120px) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  width: min(440px, 92vw) !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  transform: translateX(102%);
+  transition: transform .18s ease;
+  background: #fff !important;
+  box-shadow: -10px 0 28px rgba(16,24,40,.18);
+  z-index: 5000 !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-config.drawer-abierto {
+  transform: translateX(0) !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-cabecera {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 8 !important;
+}
+
+
+/* =========================================================
+   v1.0.0. drawer anclado al área del programa
+   Evita quedar debajo de navbar/proyecto incluso con zoom.
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] {
+  position: relative !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-config {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: min(440px, 94vw) !important;
+  height: min(760px, calc(100vh - 24px)) !important;
+  max-height: calc(100vh - 24px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  z-index: 5000 !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-cabecera {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  background: #fff !important;
+}
+.suite-program-pane[data-program="allqu"] .cerrar-drawer {
+  position: relative !important;
+  z-index: 25 !important;
+}
+
+
+/* =========================================================
+   v1.0.0. Elegir variables como modal real
+   ========================================================= */
+.allqu-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .48);
+  z-index: 11990;
+  backdrop-filter: blur(1px);
+}
+.suite-program-pane[data-program="allqu"] .drawer-config {
+  position: fixed !important;
+  top: 24px !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  left: auto !important;
+  width: min(560px, calc(100vw - 48px)) !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  transform: translateX(calc(100% + 40px)) !important;
+  transition: transform .18s ease !important;
+  z-index: 12000 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 70px rgba(15,23,42,.28) !important;
+  background: #fff !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-config.drawer-abierto {
+  transform: translateX(0) !important;
+}
+.suite-program-pane[data-program="allqu"] .drawer-cabecera {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 12005 !important;
+  background: #fff !important;
+}
+.acciones-config-resultados {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.resumen-configuracion-relacion {
+  line-height:1.55;
+}
+@media(max-width: 700px) {
+  .suite-program-pane[data-program="allqu"] .drawer-config {
+    top: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    width: calc(100vw - 20px) !important;
+  }
+}
+
+
+/* =========================================================
+   v1.0.0. configuración visible, sin drawer obligatorio
+   ========================================================= */
+.configuracion-inline-allqu {
+  max-width: 980px;
+  margin: 0 0 18px 0;
+}
+.configuracion-inline-allqu .form-group,
+.configuracion-inline-allqu .shiny-input-container {
+  width: 100%;
+}
+.acciones-analisis-inline {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.resultados-allqu-siempre {
+  display:block !important;
+}
+
+/* v1.0.0. arquitectura de trabajo estable */
+.aq23-contexto{position:sticky;top:0;z-index:30;background:#fff;padding-top:.35rem}
+.aq23-workbench{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(260px,1fr) minmax(210px,.72fr);gap:14px;align-items:start;margin-bottom:16px}
+.aq23-workbench-simple{grid-template-columns:minmax(360px,1.6fr) minmax(240px,.8fr)}
+.aq23-workbench>.card{margin:0;max-height:58vh;overflow:auto}
+.aq23-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.aq23-results{width:100%;min-width:0;margin-top:10px}
+.aq23-results>.nav{position:sticky;top:72px;z-index:25;background:#fff;border-bottom:1px solid #dfe3e8;flex-wrap:nowrap;overflow-x:auto}
+.aq23-results .tab-content{width:100%;min-width:0;padding-top:12px}
+.aq23-results table{width:100%}
+.aq23-results .tabla-navegable{max-width:100%;overflow-x:auto}
+@media(max-width:1050px){.aq23-workbench{grid-template-columns:1fr 1fr}.aq23-status{grid-column:1/-1}.aq23-results>.nav{top:62px}}
+@media(max-width:760px){.aq23-workbench,.aq23-workbench-simple{grid-template-columns:1fr}.aq23-status{grid-column:auto}.aq23-contexto{position:static}.aq23-workbench>.card{max-height:none}.aq23-results>.nav{top:0}}
+
+
+/* =========================================================
+   v1.0.0. banco visible de variables
+   ========================================================= */
+.aq24-variable-bank{
+  border:1px solid #e4e7ec;
+  border-radius:12px;
+  background:#fff;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.aq24-variable-bank-head{
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+  background:#f8fafc;
+  border-bottom:1px solid #e4e7ec;
+}
+.aq24-count{font-size:.82rem;color:#667085}
+.aq24-variable-scroll{max-height:230px;overflow-y:auto;padding:6px}
+.aq24-variable-row{
+  display:flex;gap:7px;align-items:center;flex-wrap:wrap;
+  padding:7px 8px;border-bottom:1px solid #f2f4f7
+}
+.aq24-variable-row:last-child{border-bottom:0}
+.aq24-variable-name{font-weight:600}
+.aq24-variable-type,.aq24-variable-role{
+  font-size:.76rem;padding:2px 6px;border-radius:999px;background:#f2f4f7;color:#475467
+}
+
+
+/* =========================================================
+   v1.0.0. Relaciones: selección física y amable
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .aq23-variables .shiny-input-container{
+  width:100% !important;
+}
+.suite-program-pane[data-program="allqu"] .aq23-variables .selectize-control{
+  width:100% !important;
+}
+.suite-program-pane[data-program="allqu"] .aq23-variables .selectize-input{
+  min-height:42px !important;
+}
+.suite-program-pane[data-program="allqu"] .aq23-variables{
+  overflow:visible !important;
+  max-height:none !important;
+}
+
+/* =========================================================
+   v1.0.0. Relaciones separadas por modalidad
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .aq26-relaciones-selector{
+  margin-bottom:14px;
+}
+.suite-program-pane[data-program="allqu"] .aq26-relaciones-selector .shiny-options-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+}
+.suite-program-pane[data-program="allqu"] .aq26-relaciones-screen-title{
+  margin:6px 0 12px;
+  padding:12px 14px;
+  border-left:4px solid #315C7D;
+  background:#f7fafc;
+  border-radius:8px;
+}
+.suite-program-pane[data-program="allqu"] .aq26-relaciones-screen-title h3{
+  margin:0 0 4px;
+  font-size:1.08rem;
+}
+.suite-program-pane[data-program="allqu"] .aq26-relaciones-screen-title p{
+  margin:0;
+  color:#667085;
+}
+.suite-program-pane[data-program="allqu"] .aq26-relaciones-meta{
+  margin-bottom:10px;
+  font-size:.86rem;
+  color:#475467;
+}
+
+
+/* =========================================================
+   v1.0.0. jerarquía macro/micro
+   Macro: proceso/modelo. Micro: lectura de resultados.
+   ========================================================= */
+.aq-macro-tabs{
+  margin: .25rem 0 1rem 0;
+  padding: .35rem;
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: .75rem;
+  background: rgba(0,0,0,.025);
+}
+.aq-macro-tabs .nav{
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+.aq-macro-tabs .nav-link{
+  font-weight: 650;
+  min-height: 40px;
+  display:flex;
+  align-items:center;
+}
+.aq23-results .nav-tabs,
+.espacio-resultados .nav-tabs{
+  flex-wrap: wrap;
+}
+.aq23-results .nav-link,
+.espacio-resultados .nav-link{
+  font-size: .94rem;
+}
+
+
+/* =========================================================
+   v1.0.0. Allqu: MACRO vertical / MICRO horizontal
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .aq-macro-tabs .nav{
+  flex-direction: column !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+}
+.suite-program-pane[data-program="allqu"] .aq-macro-tabs .nav-item,
+.suite-program-pane[data-program="allqu"] .aq-macro-tabs .nav-link{
+  width: 100% !important;
+}
+.suite-program-pane[data-program="allqu"] .aq-macro-tabs .nav-link{
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+.suite-program-pane[data-program="allqu"] .aq23-results .nav{
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+
+/* =========================================================
+   v1.0.0. Allqu: pantallas macro horizontales
+   ========================================================= */
+.suite-program-pane[data-program="allqu"] .allqu-macro-horizontal > .card > .card-header .nav,
+.suite-program-pane[data-program="allqu"] .allqu-macro-horizontal .nav-tabs{
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: .25rem !important;
+}
+.suite-program-pane[data-program="allqu"] .allqu-macro-horizontal .nav-link{
+  width: auto !important;
+  text-align: center !important;
+  justify-content: center !important;
+  font-weight: 700;
+  min-height: 42px;
+}
+.suite-program-pane[data-program="allqu"] .allqu-macro-horizontal{
+  width:100%;
+}
+.suite-program-pane[data-program="allqu"] .allqu-macro-horizontal > .card{
+  border:0;
+  box-shadow:none;
+}
+
+
+/* =========================================================
+   v1.0.0. gráficos adaptativos a la pantalla
+   ========================================================= */
+.shiny-plot-output{
+  width:100% !important;
+  height:clamp(400px, 62vh, 760px) !important;
+  min-height:400px;
+}
+.panel-grafico{
+  width:100%;
+  height:clamp(400px, 62vh, 760px);
+  min-height:400px;
+  overflow:hidden;
+}
+.panel-grafico .shiny-plot-output{
+  height:100% !important;
+  min-height:0;
+}
+@media (max-width: 768px){
+  .shiny-plot-output,
+  .panel-grafico{
+    height:clamp(340px, 54vh, 560px) !important;
+    min-height:340px;
+  }
+}
+
+
+/* =========================================================
+   v1.0.0. lectura gráfica e intuitividad web
+   ========================================================= */
+.aq-plot-panel{
+  width:100%;
+  min-width:0;
+}
+.aq-plot-hint{
+  display:flex;
+  align-items:flex-start;
+  gap:.55rem;
+  margin:.55rem .15rem .35rem;
+  padding:.65rem .8rem;
+  border:1px solid rgba(49,92,125,.18);
+  border-radius:.7rem;
+  background:rgba(49,92,125,.045);
+  font-size:.92rem;
+  line-height:1.35;
+}
+.aq-plot-hint strong{
+  white-space:nowrap;
+}
+.aq-plot-hint span{
+  color:#5f6b76;
+}
+.nav-tabs .nav-link.active,
+.nav-pills .nav-link.active{
+  font-weight:700;
+}
+@media(max-width:768px){
+  .aq-plot-hint{display:block}
+  .aq-plot-hint strong{display:block;margin-bottom:.2rem}
+}
+
+/* v1.0.2: la prueba elegida forma parte de la decisión de diseño, no de la salida. */
+.aq23-prueba-superior{margin-top:14px;padding-top:12px;border-top:1px solid var(--bs-border-color, #dee2e6)}
+.aq23-prueba-superior .form-group{margin-bottom:8px}
+.aq23-prueba-superior .alert{margin:6px 0 0}
+
+
+/* v1.0.29. auditoría visual: tablas, código y contenido ancho contenidos en el panel */
+.suite-program-pane .dataTables_wrapper,
+.suite-program-pane .table-responsive,
+.suite-program-pane .html-fill-item,
+.suite-program-pane .card-body {max-width:100%;min-width:0;}
+.suite-program-pane .dataTables_scroll,
+.suite-program-pane .dataTables_scrollBody {max-width:100%;overflow-x:auto !important;}
+.suite-program-pane table.dataTable {width:100% !important;max-width:100%;}
+.suite-program-pane pre {max-width:100%;overflow-x:auto;white-space:pre;}
+.suite-program-pane .ayuda-contenido {min-width:0;overflow-wrap:anywhere;}
+@media(max-width:900px){
+  .suite-program-pane .card-body{padding-left:.8rem;padding-right:.8rem;}
+  .suite-program-pane .dataTables_wrapper{font-size:.9rem;}
+}

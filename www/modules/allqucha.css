@@ -1,0 +1,815 @@
+/* Allqu Ayllu · Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic) bajo la dirección de Geraldo César Flores Suárez. Licencia GPL-3. */
+/* Estilos originales de allqucha acotados a su módulo. v1.0.0 */
+
+.suite-program-pane[data-program="allqucha"] {
+  --allqu-azul: #315C7D;
+  --allqu-azul-profundo: #244A66;
+  --allqu-azul-claro: #EAF2F8;
+  --allqu-fondo: #F5F8FA;
+  --allqu-borde: #DCE5EB;
+  --allqu-texto: #23313C;
+  --allqu-muted: #667784;
+  --allqu-verde: #2F6F59;
+}
+
+.suite-program-pane[data-program="allqucha"] {
+  background: var(--allqu-fondo);
+  color: var(--allqu-texto);
+}
+
+.suite-program-pane[data-program="allqucha"] .cabecera-allqucha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 1rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .marca-allqucha {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  padding: .25rem 0;
+}
+
+.suite-program-pane[data-program="allqucha"] .marca-allqucha span {
+  font-size: 1.45rem;
+  font-weight: 850;
+}
+
+.suite-program-pane[data-program="allqucha"] .marca-allqucha small {
+  font-size: .75rem;
+  opacity: .8;
+  margin-top: .22rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .boton-recorrido {
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.14);
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqucha"] .boton-recorrido:hover,
+.suite-program-pane[data-program="allqucha"] .boton-recorrido:focus {
+  color: #fff;
+  background: rgba(255,255,255,.24);
+}
+
+.suite-program-pane[data-program="allqucha"] .barra-contextual {
+  margin: 0 0 1rem;
+  padding: 1.15rem 1.3rem;
+  border-top: 5px solid var(--allqu-azul);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(35,55,70,.06);
+}
+
+.suite-program-pane[data-program="allqucha"] .barra-contextual h2 {
+  margin: 0 0 .2rem;
+  color: var(--allqu-azul-profundo);
+  font-weight: 850;
+}
+
+.suite-program-pane[data-program="allqucha"] .barra-contextual p {
+  margin: 0;
+  color: var(--allqu-muted);
+}
+
+.suite-program-pane[data-program="allqucha"] .card-seccion,
+.suite-program-pane[data-program="allqucha"] .card {
+  border-color: var(--allqu-borde);
+  box-shadow: 0 3px 14px rgba(35,55,70,.055);
+  border-radius: 14px;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-header {
+  font-weight: 800;
+  color: var(--allqu-azul-profundo);
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqucha"] .tarjeta-destacada {
+  border-top: 4px solid var(--allqu-azul);
+}
+
+.suite-program-pane[data-program="allqucha"] .mensaje-inicial {
+  padding: .9rem 1rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--allqu-azul);
+  border-radius: 8px;
+  background: var(--allqu-azul-claro);
+  color: #385468;
+}
+
+.suite-program-pane[data-program="allqucha"] .caracterizacion-superior-v1 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.suite-program-pane[data-program="allqucha"] .panel-clasificacion-v1 {
+  min-height: 265px;
+  padding: 1rem;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 12px;
+  background: #FBFCFD;
+}
+
+.suite-program-pane[data-program="allqucha"] .panel-clasificacion-v1 h4 {
+  margin: 0 0 .75rem;
+  font-weight: 800;
+  color: var(--allqu-azul-profundo);
+}
+
+/* v1.0.0: estos selectores eran por ID (#variables_caracterizar,
+   #rol_asignar) y asumían que el navegador seguía viendo esos IDs sin
+   prefijo. Con el módulo real conectado, el ID final depende del
+   namespace (p. ej. "allqucha-caracterizacion-variables_caracterizar"),
+   así que se cambia a clases, que el módulo ya trae en su HTML y no
+   dependen de cuántos niveles de namespace haya. */
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .shiny-options-group,
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .shiny-options-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem .6rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .checkbox,
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .radio {
+  margin: 0;
+  padding: .55rem .65rem;
+  border: 1px solid #DEE6EC;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: .25rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .sin-info-adicional,
+.suite-program-pane[data-program="allqucha"] .estado-vacio-caracterizacion {
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border: 1px dashed #D6E0E7;
+  border-radius: 10px;
+  color: #71818C;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqucha"] .acciones-caracterizacion-v1,
+.suite-program-pane[data-program="allqucha"] .acciones-inline,
+.suite-program-pane[data-program="allqucha"] .acciones-exportacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .inspector-variable-v1 {
+  margin-top: 1rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .metricas-variable,
+.suite-program-pane[data-program="allqucha"] .metricas-proyecto-v1 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  gap: .65rem;
+  margin: .3rem 0 1rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .metricas-variable {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+}
+
+.suite-program-pane[data-program="allqucha"] .metricas-proyecto-v1.compactas {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+}
+
+.suite-program-pane[data-program="allqucha"] .metrica-variable,
+.suite-program-pane[data-program="allqucha"] .metrica-proyecto-v1 {
+  padding: .75rem .8rem;
+  border: 1px solid #E0E8EE;
+  border-radius: 10px;
+  background: #F9FBFC;
+}
+
+.suite-program-pane[data-program="allqucha"] .metrica-variable span,
+.suite-program-pane[data-program="allqucha"] .metrica-proyecto-v1 span {
+  display: block;
+  color: var(--allqu-muted);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqucha"] .metrica-variable strong,
+.suite-program-pane[data-program="allqucha"] .metrica-proyecto-v1 strong {
+  display: block;
+  margin-top: .18rem;
+  color: var(--allqu-azul-profundo);
+  font-size: 1.05rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .comparacion-antes-despues {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 1fr;
+  gap: .8rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .bloque-antes-despues {
+  padding: 1rem;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqucha"] .bloque-antes-despues span {
+  display: block;
+  color: var(--allqu-muted);
+  font-size: .78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.suite-program-pane[data-program="allqucha"] .bloque-antes-despues strong {
+  display: block;
+  margin-top: .2rem;
+  color: var(--allqu-azul-profundo);
+  font-size: 1.15rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .bloque-antes-despues small {
+  color: var(--allqu-muted);
+}
+
+.suite-program-pane[data-program="allqucha"] .cambio-neto {
+  background: #F8FBFD;
+}
+
+.suite-program-pane[data-program="allqucha"] .flecha-cambio {
+  display: grid;
+  place-items: center;
+  color: var(--allqu-azul);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.suite-program-pane[data-program="allqucha"] .subpanel-inspector {
+  box-shadow: none;
+}
+
+.suite-program-pane[data-program="allqucha"] .acciones-inline {
+  margin-bottom: .3rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .checklist-proyecto {
+  display: grid;
+  gap: .45rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .check-ok {
+  color: var(--allqu-verde);
+  font-weight: 750;
+}
+
+.suite-program-pane[data-program="allqucha"] .check-pendiente {
+  color: #7A8790;
+}
+
+.suite-program-pane[data-program="allqucha"] .estado-vacio-proyecto {
+  color: var(--allqu-muted);
+}
+
+.suite-program-pane[data-program="allqucha"] .resultado-confiabilidad-v1 {
+  padding: 1rem;
+  margin: .75rem 0;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 12px;
+  background: #FBFCFD;
+}
+
+.suite-program-pane[data-program="allqucha"] .resultado-confiabilidad-titulo {
+  display: flex;
+  justify-content: space-between;
+  gap: .7rem;
+  margin-bottom: .65rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .resultado-confiabilidad-titulo span {
+  color: var(--allqu-muted);
+  font-size: .82rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-exportacion-v1 {
+  display: grid;
+  gap: .5rem;
+  padding-left: 1.25rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .ayuda-plegable {
+  margin: .8rem 0;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqucha"] .ayuda-plegable summary {
+  cursor: pointer;
+  padding: .9rem 1rem;
+  color: var(--allqu-azul-profundo);
+  font-weight: 800;
+}
+
+.suite-program-pane[data-program="allqucha"] .ayuda-contenido {
+  padding: 0 1rem 1rem;
+  color: #3F505D;
+}
+
+.suite-program-pane[data-program="allqucha"] .lema-allqu {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-left: 5px solid var(--allqu-azul);
+  border-radius: 10px;
+  background: var(--allqu-azul-claro);
+  color: var(--allqu-azul-profundo);
+}
+
+.suite-program-pane[data-program="allqucha"] .mini-resumen {
+  padding: .55rem .7rem;
+  background: #F3F7FA;
+  border-radius: 8px;
+  color: #516575;
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.suite-program-pane[data-program="allqucha"] .resumen-perdidos h5 {
+  font-weight: 800;
+  color: var(--allqu-azul-profundo);
+}
+
+@media (max-width: 1050px) {
+  .suite-program-pane[data-program="allqucha"] .caracterizacion-superior-v1 {
+    grid-template-columns: 1fr;
+  }
+
+  .suite-program-pane[data-program="allqucha"] .metricas-proyecto-v1 {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+
+  .suite-program-pane[data-program="allqucha"] .comparacion-antes-despues {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .suite-program-pane[data-program="allqucha"] .flecha-cambio {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .suite-program-pane[data-program="allqucha"] .metricas-variable,
+.suite-program-pane[data-program="allqucha"] .metricas-proyecto-v1,
+.suite-program-pane[data-program="allqucha"] .metricas-proyecto-v1.compactas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .shiny-options-group,
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .shiny-options-group {
+    grid-template-columns: 1fr;
+  }
+
+  .suite-program-pane[data-program="allqucha"] .comparacion-antes-despues {
+    grid-template-columns: 1fr;
+  }
+
+  .suite-program-pane[data-program="allqucha"] .cabecera-allqucha {
+    align-items: flex-start;
+  }
+
+  .suite-program-pane[data-program="allqucha"] .marca-allqucha small {
+    max-width: 220px;
+  }
+}
+
+
+/* ===== Allqucha v1.0.0. diagnóstico de confiabilidad ===== */
+
+.suite-program-pane[data-program="allqucha"] .diagnostico-alerta-v1,
+.suite-program-pane[data-program="allqucha"] .diagnostico-ok-v1,
+.suite-program-pane[data-program="allqucha"] .diagnostico-alerta-suave-v1 {
+  margin: .8rem 0;
+  padding: .85rem 1rem;
+  border-radius: 10px;
+}
+
+.suite-program-pane[data-program="allqucha"] .diagnostico-alerta-v1 {
+  border-left: 4px solid #B66A2C;
+  background: #FFF5EA;
+  color: #6D431F;
+}
+
+.suite-program-pane[data-program="allqucha"] .diagnostico-ok-v1 {
+  border-left: 4px solid #2F6F59;
+  background: #EFF8F4;
+  color: #285847;
+}
+
+.suite-program-pane[data-program="allqucha"] .diagnostico-alerta-suave-v1 {
+  border-left: 3px solid #C58B43;
+  background: #FFFAF3;
+  color: #6E5331;
+  font-size: .9rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .interpretacion-confiabilidad-v1 {
+  margin: .75rem 0;
+  padding: .9rem 1rem;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 11px;
+  background: #FBFCFD;
+}
+
+.suite-program-pane[data-program="allqucha"] .interpretacion-confiabilidad-v1 h5 {
+  margin: 0 0 .4rem;
+  color: var(--allqu-azul-profundo);
+  font-weight: 800;
+}
+
+.suite-program-pane[data-program="allqucha"] .interpretacion-confiabilidad-v1 p {
+  margin-bottom: .35rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .diagnostico-confiabilidad-v1 {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.suite-program-pane[data-program="allqucha"] .fila-diagnostico-v1 {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: .7rem;
+  align-items: start;
+  padding: .7rem 0;
+  border-bottom: 1px solid #E8EEF2;
+}
+
+.suite-program-pane[data-program="allqucha"] .fila-diagnostico-v1:last-child {
+  border-bottom: 0;
+}
+
+.suite-program-pane[data-program="allqucha"] .fila-diagnostico-v1 p {
+  margin: .2rem 0 0;
+  color: var(--allqu-muted);
+}
+
+.suite-program-pane[data-program="allqucha"] .estado-diagnostico-v1 {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 850;
+}
+
+.suite-program-pane[data-program="allqucha"] .estado-diagnostico-v1.ok {
+  background: #E6F4EE;
+  color: #2F6F59;
+}
+
+.suite-program-pane[data-program="allqucha"] .estado-diagnostico-v1.alerta {
+  background: #FFF0DF;
+  color: #A56023;
+}
+
+.suite-program-pane[data-program="allqucha"] .estado-diagnostico-v1.pendiente {
+  background: #EAF2F8;
+  color: var(--allqu-azul);
+}
+
+
+/* ===== Allqucha v1.0.0 ===== */
+
+.suite-program-pane[data-program="allqucha"] .estado-confiabilidad-v1 {
+  margin: .8rem 0;
+  padding: .8rem 1rem;
+  border: 1px dashed var(--allqu-borde);
+  border-radius: 10px;
+  background: #F8FBFD;
+  color: var(--allqu-muted);
+}
+
+.suite-program-pane[data-program="allqucha"] #metodo_total_agregacion {
+  margin-top: .25rem;
+}
+
+
+/* ===== Allqucha v1.0.0 ===== */
+
+.suite-program-pane[data-program="allqucha"] .explicacion-puntaje-global-v1,
+.suite-program-pane[data-program="allqucha"] .regla-automatica-v1,
+.suite-program-pane[data-program="allqucha"] .ayuda-formula-v1 {
+  margin: .8rem 0;
+  padding: .85rem 1rem;
+  border-left: 4px solid var(--allqu-azul);
+  border-radius: 9px;
+  background: #F3F8FB;
+  color: #395469;
+}
+
+.suite-program-pane[data-program="allqucha"] .explicacion-puntaje-global-v1 p,
+.suite-program-pane[data-program="allqucha"] .regla-automatica-v1 p,
+.suite-program-pane[data-program="allqucha"] .ayuda-formula-v1 p {
+  margin: .3rem 0;
+}
+
+.suite-program-pane[data-program="allqucha"] .formula-vista-v1,
+.suite-program-pane[data-program="allqucha"] .formula-vacia-v1 {
+  margin: .5rem 0 .85rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--allqu-borde);
+  border-radius: 9px;
+  background: #FBFCFD;
+}
+
+.suite-program-pane[data-program="allqucha"] .formula-vista-v1 span {
+  display: block;
+  color: var(--allqu-muted);
+  font-size: .8rem;
+  margin-bottom: .35rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .formula-vista-v1 code {
+  display: block;
+  white-space: pre-wrap;
+  color: var(--allqu-azul-profundo);
+}
+
+
+/* v1.0.0: selector de variables siempre visible */
+.suite-program-pane .lista-variables-pendientes .selectize-control {
+  display: block !important;
+  width: 100% !important;
+  min-height: 42px;
+}
+.suite-program-pane .lista-variables-pendientes .selectize-input {
+  min-height: 42px;
+  border: 1px solid #D7E1E8;
+  border-radius: 9px;
+  background: #fff;
+}
+
+
+/* ===== Allqu Ayllu v1.0.0. pulido visual de Caracterizar variables =====
+   Solo presentación. No modifica IDs, inputs, observers ni lógica reactiva. */
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .card-header {
+  padding: .72rem 1rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .cabecera-card-flex {
+  align-items: center;
+  gap: .75rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .cabecera-acciones {
+  margin-left: auto;
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .instruccion-inline {
+  margin: .8rem 1rem .55rem;
+  padding: .65rem .8rem;
+  border-radius: 9px;
+  font-size: .96rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .bloque-control-compacto {
+  min-width: 0;
+  padding: .78rem;
+  border: 1px solid #E0E7EC;
+  border-radius: 12px;
+  background: #FBFCFD;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .bloque-control-compacto h5 {
+  margin: 0 0 .55rem;
+  color: var(--allqu-azul-profundo);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* Variables: más densidad y scroll interno para mantener visible la acción principal. */
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes {
+  max-height: 250px;
+  overflow-y: auto;
+  padding: .1rem .25rem .1rem 0;
+  scrollbar-gutter: stable;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .shiny-options-group {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .checkbox {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  padding: .42rem .5rem;
+  border-radius: 8px;
+  font-size: .92rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .checkbox label {
+  width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Clasificación: conserva dos columnas pero con tarjetas menos altas. */
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .shiny-options-group {
+  gap: .35rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .radio {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: .42rem .5rem;
+  border-radius: 8px;
+  font-size: .92rem;
+}
+
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .radio label {
+  margin: 0;
+}
+
+/* Información adicional: visualmente secundaria cuando no se necesita. */
+.suite-program-pane[data-program="allqucha"] .campo-vacio-intencional {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  padding: .75rem;
+  border: 1px dashed #D7E1E8;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #6D7E89;
+  font-size: .9rem;
+}
+
+/* Acción principal claramente separada del contenido, sin competir con la navegación de la suite. */
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .fila-acciones-compacta {
+  margin: .65rem 1rem .85rem;
+  padding-top: .7rem;
+  border-top: 1px solid #E5EBEF;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+
+.suite-program-pane[data-program="allqucha"] .card-gestor:has(.lista-variables-pendientes) .fila-acciones-compacta .ayuda-inline {
+  margin-left: .1rem;
+}
+
+@media (max-width: 1280px) {
+  .suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .shiny-options-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .suite-program-pane[data-program="allqucha"] .lista-variables-pendientes .shiny-options-group,
+  .suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .shiny-options-group {
+    grid-template-columns: 1fr;
+  }
+  .suite-program-pane[data-program="allqucha"] .lista-variables-pendientes {
+    max-height: 220px;
+  }
+}
+
+/* ===== Allqu Ayllu v1.0.0. caracterización en pantallas independientes ===== */
+.suite-program-pane[data-program="allqucha"] .caracterizacion-pantallas > .card-header {
+  padding: .45rem .75rem 0;
+}
+.suite-program-pane[data-program="allqucha"] .caracterizacion-pantallas .nav-tabs {
+  gap: .25rem;
+  border-bottom-color: #DCE5EB;
+}
+.suite-program-pane[data-program="allqucha"] .caracterizacion-pantallas .nav-link {
+  font-weight: 750;
+  padding: .6rem .85rem;
+}
+.suite-program-pane[data-program="allqucha"] .pantalla-caracterizacion,
+.suite-program-pane[data-program="allqucha"] .pantalla-caracterizadas {
+  padding: .2rem .15rem .35rem;
+}
+.suite-program-pane[data-program="allqucha"] .cabecera-caracterizadas {
+  margin: .25rem .4rem .75rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #E5EBEF;
+}
+.suite-program-pane[data-program="allqucha"] .cabecera-caracterizadas h5 {
+  margin: 0 0 .15rem;
+}
+.suite-program-pane[data-program="allqucha"] .pantalla-caracterizadas .dataTables_wrapper {
+  padding: 0 .35rem .35rem;
+}
+
+/* v1.0.0 · entrega de la base preparada */
+.suite-program-pane[data-program="allqucha"] .allqucha-entrega-base{
+  display:flex;
+  gap:.5rem;
+  align-items:baseline;
+  flex-wrap:wrap;
+  margin:0 0 12px;
+  padding:.65rem .85rem;
+  border:1px solid #d7e3eb;
+  border-left:4px solid #315C7D;
+  border-radius:8px;
+  background:#f8fbfd;
+  color:#435b6c;
+}
+.suite-program-pane[data-program="allqucha"] .allqucha-entrega-base strong{color:#244d6b;}
+.suite-program-pane[data-program="allqucha"] #allqucha-organizar_tabs .tab-content{
+  padding-top:.75rem;
+}
+
+
+
+/* v1.0.0. limpieza sin navset interno: evita paneles vacíos al integrar la UI. */
+.allqucha-limpieza-grid{display:grid;gap:14px;}
+.allqucha-limpieza-grid .card-subseccion{margin:0;}
+.allqucha-review-cases,.allqucha-clean-history{margin:0;}
+
+/* v1.0.0. caracterización canónica y guía jerárquica */
+.suite-program-pane[data-program="allqucha"] .guia-caracterizacion { margin: .65rem 0 1rem; }
+.suite-program-pane[data-program="allqucha"] .guia-caracterizacion .ayuda-contenido { max-height: 390px; overflow-y: auto; }
+.suite-program-pane[data-program="allqucha"] .guia-roles { font-size: .88rem; }
+.suite-program-pane[data-program="allqucha"] .lista-variables-pendientes { max-height: 420px; overflow-y: auto; padding-right: .35rem; }
+.suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .shiny-options-group { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .2rem .55rem; }
+.suite-program-pane[data-program="allqucha"] .allqucha-limpieza-grid .card-subseccion { overflow: visible; }
+@media (max-width: 900px) {
+  .suite-program-pane[data-program="allqucha"] .lista-roles-caracterizacion .shiny-options-group { grid-template-columns: 1fr; }
+}
+
+
+/* ===== revisión guiada de casos atípicos ===== */
+.suite-program-pane[data-program="allqucha"] .aq-guia-inicio {
+  margin: .8rem 0; padding: 15px 18px; border-left: 5px solid var(--allqu-turquesa, #20b89a);
+  border-radius: 12px; background: #f4fbf9;
+}
+.suite-program-pane[data-program="allqucha"] .aq-guia-inicio > strong { color: var(--allqu-azul-profundo); }
+.suite-program-pane[data-program="allqucha"] .aq-guia-inicio ol { margin: .55rem 0 0; padding-left: 1.35rem; }
+.suite-program-pane[data-program="allqucha"] .aq-guia-inicio li { margin: .28rem 0; line-height: 1.45; }
+.suite-program-pane[data-program="allqucha"] .aq-config-titulo,
+.suite-program-pane[data-program="allqucha"] .aq-resultados-titulo {
+  margin: 1.1rem 0 .7rem; color: var(--allqu-azul-profundo); font-weight: 800;
+}
+.suite-program-pane[data-program="allqucha"] .aq-criterios-titulo { margin: .45rem 0 .6rem; color: var(--allqu-azul-profundo); }
+.suite-program-pane[data-program="allqucha"] .aq-criterios-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px;
+}
+.suite-program-pane[data-program="allqucha"] .aq-criterio-card {
+  padding: 13px 14px; border: 1px solid var(--allqu-borde); border-radius: 12px; background: #fbfcfd;
+}
+.suite-program-pane[data-program="allqucha"] .aq-criterio-card .form-group { margin-bottom: .25rem; }
+.suite-program-pane[data-program="allqucha"] .aq-criterio-card p {
+  margin: .15rem 0 0; color: var(--allqu-muted); font-size: .88rem; line-height: 1.4;
+}
+.suite-program-pane[data-program="allqucha"] .aq-opciones-avanzadas,
+.suite-program-pane[data-program="allqucha"] .aq-decision-casos {
+  margin: .8rem 0; border: 1px solid var(--allqu-borde); border-radius: 12px; background: #fff; overflow: hidden;
+}
+.suite-program-pane[data-program="allqucha"] .aq-opciones-avanzadas summary,
+.suite-program-pane[data-program="allqucha"] .aq-decision-casos summary {
+  cursor: pointer; padding: .85rem 1rem; color: var(--allqu-azul-profundo); background: #f8fafc;
+}
+.suite-program-pane[data-program="allqucha"] .aq-opciones-avanzadas > *:not(summary),
+.suite-program-pane[data-program="allqucha"] .aq-decision-casos > *:not(summary) {
+  margin-left: 1rem; margin-right: 1rem;
+}
+.suite-program-pane[data-program="allqucha"] .aq-opciones-avanzadas[open],
+.suite-program-pane[data-program="allqucha"] .aq-decision-casos[open] { padding-bottom: .85rem; }
+.suite-program-pane[data-program="allqucha"] .aq-ejemplo {
+  margin: .8rem 0; padding: 12px 14px; border-radius: 10px; background: var(--allqu-azul-claro);
+}
+.suite-program-pane[data-program="allqucha"] .aq-ejemplo p { margin: .3rem 0 0; }
+@media (max-width: 900px) {
+  .suite-program-pane[data-program="allqucha"] .aq-criterios-grid { grid-template-columns: 1fr; }
+}

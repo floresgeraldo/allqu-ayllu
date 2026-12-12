@@ -1,0 +1,1732 @@
+/* Allqu Ayllu · Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic) bajo la dirección de Geraldo César Flores Suárez. Licencia GPL-3. */
+/* ==========================================================
+   ALLQU AYLLU 0.9.3. shell común autoritativo
+   - Encabezado superior fijo y compacto
+   - Cabecera del programa + Proyecto en un bloque continuo
+   - Sin cabeceras heredadas por módulo
+   ========================================================== */
+:root{
+  --allqu-primary:#315C7D;
+  --allqu-primary-dark:#203F59;
+  --allqu-accent:#20B89A;
+  --allqu-text:#1f2933;
+  --allqu-muted:#687782;
+  --allqu-border:#dfe5ea;
+  --allqu-bg:#f6f8fa;
+  --allqu-surface:#ffffff;
+  --allqu-text-on-dark:#ffffff;
+  --allqu-control-height:38px;
+  --allqu-navbar-height:54px;
+  --allqu-program-height:52px;
+  --allqu-project-height:0px;
+  --allqu-shell-height:106px;
+}
+
+html,body{
+  background:var(--allqu-bg)!important;
+  color:var(--allqu-text)!important;
+}
+body.suite-integrated{margin:0!important;}
+
+/* ---------- Bienvenida: vista normal, nunca modal ---------- */
+.suite-welcome-screen{
+  min-height:100vh;background:var(--allqu-bg);padding:2rem 1rem;
+  display:flex;align-items:flex-start;justify-content:center;
+}
+.suite-welcome-page{
+  width:min(980px,100%);margin:0 auto;background:#fff;
+  border:1px solid var(--allqu-border);border-radius:18px;padding:1.5rem;
+  box-shadow:0 10px 28px rgba(24,45,61,.10);
+}
+.suite-welcome-kicker,.suite-program-number{
+  font-weight:700;color:var(--allqu-primary);letter-spacing:.05em;
+}
+.suite-welcome-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;
+}
+.suite-program-card{
+  border:1px solid var(--allqu-border);border-radius:14px;padding:1rem;background:#fff;
+}
+.suite-save-note{
+  border-left:4px solid var(--allqu-primary);background:#f4f8fb;
+  padding:.85rem 1rem;border-radius:8px;margin-top:1rem;
+}
+
+/* ==========================================================
+   v1.0.0. TRES BARRAS FIJAS. ÚNICA ARQUITECTURA
+   1. Barra global
+   2. Cabecera del programa
+   3. Pestañas del programa
+   Solo el contenido inferior se desplaza.
+   ========================================================== */
+
+:root{
+  --allqu-navbar-height:54px;
+  --allqu-program-height:52px;
+  --allqu-tabs-height:52px;
+  --allqu-fixed-header-height:158px;
+}
+
+body.suite-integrated .navbar{
+  position:fixed!important; top:0!important; left:0!important; right:0!important;
+  height:var(--allqu-navbar-height)!important; min-height:var(--allqu-navbar-height)!important;
+  z-index:3000!important; margin:0!important; padding:0 1rem!important;
+  border:0!important; border-radius:0!important;
+  background:linear-gradient(100deg,var(--allqu-primary-dark),var(--allqu-primary))!important;
+  box-shadow:none!important;
+}
+body.suite-integrated .navbar>.container-fluid{
+  height:100%!important; width:100%!important; display:flex!important; flex-wrap:nowrap!important;
+  align-items:center!important; gap:1.1rem!important; padding:0!important; margin:0!important;
+}
+body.suite-integrated .navbar-brand{
+  flex:0 0 auto!important; margin:0!important; padding:0!important;
+  display:inline-flex!important; align-items:baseline!important; gap:.18rem!important;
+  color:#fff!important; white-space:nowrap!important; line-height:1!important;
+  font-size:1.05rem!important; font-weight:800!important;
+}
+body.suite-integrated .navbar-brand *{color:#fff!important;}
+body.suite-integrated .navbar-brand small{display:inline!important;font-size:.78rem!important;font-weight:600!important;opacity:.86!important;}
+body.suite-integrated .navbar-collapse{
+  display:flex!important; flex:1 1 auto!important; justify-content:flex-end!important;
+  min-width:0!important; margin:0!important; padding:0!important;
+}
+body.suite-integrated .navbar-nav{
+  height:100%!important; display:flex!important; flex-direction:row!important; align-items:center!important;
+  justify-content:flex-end!important; gap:.55rem!important; margin:0!important; padding:0!important; flex-wrap:nowrap!important;
+}
+body.suite-integrated .navbar-nav .nav-link{
+  position:relative!important; color:rgba(255,255,255,.94)!important; font-size:.98rem!important;
+  padding:.65rem .55rem .55rem!important; margin:0!important; white-space:nowrap!important;
+  border:0!important; background:transparent!important;
+}
+body.suite-integrated .navbar-nav .nav-link.active{color:#fff!important;font-weight:700!important;}
+body.suite-integrated .navbar-nav .nav-link.active::after{
+  content:""; position:absolute; left:.5rem; right:.5rem; bottom:.05rem; height:3px;
+  border-radius:4px; background:var(--allqu-accent);
+}
+
+body.suite-integrated .suite-shell-secondary{
+  position:fixed!important; top:var(--allqu-navbar-height)!important; left:0!important; right:0!important;
+  height:var(--allqu-program-height)!important; min-height:var(--allqu-program-height)!important;
+  z-index:2990!important; margin:0!important; padding:0!important; border:0!important;
+  background:var(--allqu-primary)!important; box-shadow:none!important;
+}
+body.suite-integrated .suite-active-program-strip{
+  height:100%!important; min-height:100%!important; margin:0!important; padding:0 18px!important;
+  display:grid!important; grid-template-columns:minmax(0,1fr) auto!important; align-items:center!important;
+  gap:.75rem!important; background:var(--allqu-primary)!important; color:#fff!important;
+  border:0!important; border-radius:0!important; overflow:hidden!important;
+}
+body.suite-integrated .suite-active-program-identity{
+  min-width:0!important; display:flex!important; align-items:baseline!important; gap:.55rem!important;
+  white-space:nowrap!important; overflow:hidden!important;
+}
+body.suite-integrated .suite-active-program-name{
+  flex:0 0 auto!important; color:#fff!important; font-size:1.18rem!important; font-weight:800!important; line-height:1!important;
+}
+body.suite-integrated .suite-active-program-description{
+  min-width:0!important; overflow:hidden!important; text-overflow:ellipsis!important;
+  color:rgba(255,255,255,.9)!important; font-size:.86rem!important; white-space:nowrap!important;
+}
+body.suite-integrated .suite-program-actions{
+  justify-self:end!important; display:flex!important; align-items:center!important;
+}
+body.suite-integrated .suite-open-project-compact{
+  width:auto!important; min-width:0!important; height:30px!important; min-height:30px!important; max-height:30px!important;
+  margin:0!important; padding:0 .65rem!important; font-size:.82rem!important; line-height:1!important;
+  color:#fff!important; border-color:rgba(255,255,255,.78)!important; background:transparent!important;
+}
+body.suite-integrated .suite-project-strip,
+body.suite-integrated .suite-global-recorrido{display:none!important;}
+
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav .nav-link{
+  flex:0 0 auto!important; width:auto!important; min-height:40px!important; margin:0!important;
+  padding:.58rem 1rem!important; display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  color:#12B89C!important; background:transparent!important; border:0!important;
+  border-radius:.45rem .45rem 0 0!important; box-shadow:none!important;
+  font-size:.98rem!important; font-weight:750!important; line-height:1.15!important; white-space:nowrap!important;
+}
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav .nav-link.active{
+  color:#fff!important; background:#315C7D!important; box-shadow:0 5px 12px rgba(49,92,125,.18)!important;
+}
+
+body.suite-integrated .tab-content{margin:0!important;border:0!important;}
+body.suite-integrated .suite-program-pane{margin:0!important;padding:0!important;border:0!important;background:#fff!important;}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .suite-main-tabs > .tab-content,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .suite-main-tabs > .tab-content{
+  margin:0!important; padding:.7rem 1rem 1.25rem!important; border:0!important;
+}
+body.suite-integrated .suite-program-pane[data-program="hatun"] .suite-module-page,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .suite-module-page{
+  margin:0!important; padding-top:.7rem!important;
+}
+body.suite-integrated .suite-program-pane,
+body.suite-integrated .suite-module-page,
+body.suite-integrated .suite-module-main,
+body.suite-integrated .aq-shell,
+body.suite-integrated .allqu-macro-horizontal,
+body.suite-integrated .allqucha-main-tabs{
+  overflow:visible!important; transform:none!important;
+}
+
+/* El primer contenido visible comienza debajo de las tres barras. */
+@media(max-width:900px){
+  :root{
+    --allqu-navbar-height:88px;
+    --allqu-program-height:52px;
+    --allqu-tabs-height:52px;
+    --allqu-fixed-header-height:192px;
+  }
+  body.suite-integrated .suite-program-pane .suite-main-tabs > .nav .nav-link{
+    font-size:.92rem!important; padding-left:.78rem!important; padding-right:.78rem!important;
+  }
+}
+
+/* ---------- Panel Proyecto, derecha. Sin backdrop ---------- */
+.suite-project-drawer{
+  position:fixed!important;top:0!important;right:0!important;z-index:3000!important;
+  width:min(390px,94vw)!important;height:100vh!important;background:#fff!important;
+  border-left:1px solid var(--allqu-border)!important;box-shadow:-12px 0 28px rgba(24,45,61,.16)!important;
+  transform:translateX(102%)!important;transition:transform .18s ease!important;
+  overflow-y:auto!important;pointer-events:none!important;
+}
+.suite-project-drawer.suite-project-open{transform:translateX(0)!important;pointer-events:auto!important;}
+.suite-project-drawer-header{
+  height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--allqu-border);background:#fff;
+}
+.suite-project-drawer-header h3{margin:0;font-size:1.2rem;}
+.suite-project-drawer-header small{color:var(--allqu-muted);font-weight:700;letter-spacing:.04em;}
+.suite-close-project{border:0;background:transparent;font-size:1.8rem;line-height:1;color:var(--allqu-muted);padding:.2rem .45rem;}
+.suite-project-drawer-body{padding:16px 18px 24px;}
+.suite-project-section{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--allqu-border);}
+.suite-project-section h5{margin:0 0 .6rem;font-size:1rem;}
+.suite-project-drawer .shiny-input-container,.suite-project-drawer .form-group{width:100%!important;margin-bottom:.65rem!important;}
+.suite-project-drawer .input-group,.suite-project-drawer .form-control,.suite-project-drawer .btn-file,.suite-project-drawer .suite-project-action{
+  min-height:var(--allqu-control-height)!important;box-sizing:border-box!important;
+}
+.suite-project-drawer .suite-project-action{
+  display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin-bottom:.75rem!important;
+}
+.suite-help{font-size:.82rem;color:var(--allqu-muted);margin:.25rem 0 0;}
+.suite-project-base-summary{font-size:.9rem;margin:.35rem 0 0;}
+.suite-project-panel-state{font-weight:650;margin:.35rem 0 0;}
+.suite-project-explanation{
+  background:#f4f8fb;border-left:4px solid var(--allqu-primary);border-radius:8px;padding:.8rem .9rem;font-size:.88rem;
+}
+.suite-project-explanation p:last-child{margin-bottom:0;}
+
+/* ---------- Recorrido lateral manual ---------- */
+.suite-module-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;min-width:0!important;align-items:start!important;margin:0!important;
+}
+.suite-manual-sidebar{
+  display:none!important;position:sticky!important;top:var(--allqu-shell-height)!important;
+  width:var(--suite-sidebar-width,280px)!important;max-width:var(--suite-sidebar-width,280px)!important;
+  max-height:calc(100vh - var(--allqu-shell-height))!important;overflow-y:auto!important;overflow-x:hidden!important;
+  align-self:start!important;padding:1rem!important;background:#f8fafc!important;
+  border-right:1px solid var(--allqu-border)!important;box-shadow:none!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;z-index:20!important;
+}
+.suite-module-layout.suite-sidebar-open{grid-template-columns:var(--suite-sidebar-width,280px) minmax(0,1fr)!important;}
+.suite-module-layout.suite-sidebar-open>.suite-manual-sidebar{display:block!important;}
+.suite-module-main{min-width:0!important;width:100%!important;padding:0!important;margin:0!important;}
+
+/* Los pasos principales son mutuamente excluyentes. */
+.suite-route-panel{display:none!important;}
+.suite-route-panel.suite-route-active{display:block!important;}
+
+/* Aviso común cuando una etapa necesita la base. */
+.suite-project-entry{
+  margin:14px 18px 10px;padding:.75rem .9rem;border:1px solid #cbdde8;
+  border-left:4px solid var(--allqu-primary);border-radius:8px;background:#f7fafc;color:var(--allqu-text);
+}
+.suite-project-entry p{margin:.25rem 0 0;font-size:.9rem;color:var(--allqu-muted);}
+
+/* En la suite la carga de base es común.
+   Allqu NO carga/prepara la base, pero SÍ debe conservar sus controles
+   de configuración analítica (Elegir variables + drawer de cada análisis). */
+.suite-program-pane[data-program="allqucha"] #allqucha-archivo,
+.suite-program-pane[data-program="allqucha"] #allqucha-abrir_proyecto,
+.suite-program-pane[data-program="yupaq"] #yupaq-archivo,
+.suite-program-pane[data-program="yupaq"] #yupaq-proyecto_allqu{display:none!important;}
+.suite-program-pane[data-program="hatun"] #hatun-importar-archivo,
+.suite-program-pane[data-program="hatun"] #hatun-importar-proyecto{display:none!important;}
+
+/* ---------- Navegación guiada inferior ---------- */
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  body.suite-integrated .navbar>.container-fluid{gap:.5rem!important;}
+  body.suite-integrated .navbar-brand small{display:none!important;}
+  body.suite-integrated .navbar-nav{gap:.15rem!important;}
+  body.suite-integrated .navbar-nav .nav-link{font-size:.9rem!important;padding-left:.35rem!important;padding-right:.35rem!important;}
+}
+@media(max-width:760px){
+  :root{
+    --allqu-navbar-height:88px;
+    --allqu-program-height:52px;
+    --allqu-project-height:0px;
+    --allqu-shell-height:140px;
+  }
+  .suite-welcome-grid{grid-template-columns:1fr;}
+  body.suite-integrated .navbar{padding:.3rem .65rem!important;}
+  body.suite-integrated .navbar>.container-fluid{display:block!important;height:auto!important;}
+  body.suite-integrated .navbar-brand{height:30px!important;align-items:center!important;}
+  body.suite-integrated .navbar-collapse{overflow-x:auto!important;justify-content:flex-start!important;}
+  body.suite-integrated .navbar-nav{justify-content:flex-start!important;height:48px!important;}
+  body.suite-integrated .suite-active-program-strip{
+    grid-template-columns:minmax(0,1fr) 118px!important;padding:0 10px!important;
+  }
+  body.suite-integrated .suite-global-recorrido{width:118px!important;min-width:118px!important;max-width:118px!important;}
+  body.suite-integrated .suite-project-strip{padding:0 10px!important;}
+  .suite-project-base,.suite-project-separator:last-of-type{display:none!important;}
+  .suite-module-layout.suite-sidebar-open{grid-template-columns:1fr!important;}
+  .suite-module-layout.suite-sidebar-open>.suite-manual-sidebar{
+    width:100%!important;max-width:none!important;border-right:0!important;border-bottom:1px solid var(--allqu-border)!important;
+  }
+
+}
+
+/* ==========================================================
+   ALLQU AYLLU 0.9.5. uniformización conservadora de procesos
+   - El marco del paso es común a los cuatro programas.
+   - No se imponen alturas ni overflow al contenido analítico.
+   - Tablas, figuras, tabs y scroll de cada módulo conservan su
+     estructura original.
+   ========================================================== */
+
+/* Encabezado común de cada paso: no envuelve ni redimensiona resultados. */
+body.suite-integrated .suite-route-header{
+  width:100%!important;
+  margin:0!important;
+  padding:14px 18px 10px!important;
+  background:#fff!important;
+  border:0!important;
+  box-sizing:border-box!important;
+}
+body.suite-integrated .suite-route-heading{
+  display:flex!important;
+  align-items:center!important;
+  gap:.65rem!important;
+  min-width:0!important;
+  padding:0 0 10px!important;
+  border-bottom:1px solid var(--allqu-border)!important;
+}
+body.suite-integrated .suite-route-step{
+  flex:0 0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:62px!important;
+  height:30px!important;
+  padding:0 .65rem!important;
+  border-radius:999px!important;
+  background:#eef5f8!important;
+  color:var(--allqu-primary)!important;
+  font-size:.82rem!important;
+  font-weight:750!important;
+  line-height:1!important;
+}
+body.suite-integrated .suite-route-title{
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--allqu-text)!important;
+  font-size:1.35rem!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+}
+
+/* Las barras contextuales antiguas duplicaban el título del paso.
+   Se ocultan SOLO cuando son el encabezado directo de una ruta principal.
+   El contenido que viene después permanece intacto. */
+body.suite-integrated .suite-route-panel > .barra-contextual:first-child{
+  display:none!important;
+}
+
+/* Hatun: la antigua barra Estudio→Datos→... se retira en la suite.
+   La salida R se conserva por compatibilidad con la app independiente. */
+body.suite-integrated .suite-program-pane[data-program="hatun"] .progreso-hatun{
+  display:none!important;
+}
+/* En el primer paso de Hatun el card_header repetía el mismo título. */
+body.suite-integrated .suite-program-pane[data-program="hatun"]
+  .suite-route-panel[data-suite-route-value="como_usar"] .hero-card > .card-header:first-child{
+  display:none!important;
+}
+
+/* Protección de resultados: jamás recortar el cuerpo analítico desde el shell. */
+body.suite-integrated .suite-module-main,
+body.suite-integrated .suite-route-panel,
+body.suite-integrated .suite-route-panel.suite-route-active{
+  min-width:0!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+
+/* Los widgets que ya administran su propio overflow lo mantienen localmente. */
+body.suite-integrated .suite-route-panel .dataTables_wrapper,
+body.suite-integrated .suite-route-panel .datatables,
+body.suite-integrated .suite-route-panel .html-widget,
+body.suite-integrated .suite-route-panel .shiny-plot-output,
+body.suite-integrated .suite-route-panel .plotly,
+body.suite-integrated .suite-route-panel .card,
+body.suite-integrated .suite-route-panel .tab-content{
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+@media(max-width:760px){
+  body.suite-integrated .suite-route-header{padding:10px 10px 8px!important;}
+  body.suite-integrated .suite-route-title{font-size:1.15rem!important;}
+  body.suite-integrated .suite-route-step{min-width:56px!important;height:28px!important;font-size:.78rem!important;}
+}
+
+/* 0.10. seguridad y riesgos */
+.suite-security-warning,.suite-risk-box{margin-top:.8rem;padding:.8rem .9rem;border:1px solid #e4b95e;border-left:4px solid #c58a16;border-radius:8px;background:#fff8e8;color:#4b3a16;}
+.suite-security-warning p,.suite-risk-box ul{margin:.35rem 0 0;}
+.suite-risk-box ul{padding-left:1.15rem;}
+.suite-risk-box li{margin:.28rem 0;}
+
+
+/* v1.0.0: enlace de descarga preparado accesible a Shiny, fuera de pantalla.
+   No usar display:none: Shiny puede suspender outputs ocultos y no crear el href. */
+.suite-hidden-download {
+  position: fixed !important;
+  left: -10000px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0.01 !important;
+  pointer-events: none !important;
+}
+
+/* v1.0.0 · cada etapa principal es una pantalla independiente. */
+body.suite-integrated .suite-program-pane[data-program="allqu"] .suite-route-panel:not(.suite-route-active),
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .suite-route-panel:not(.suite-route-active){
+  display:none!important;
+}
+
+
+/* v1.0.0 · navegación por pantallas, no por apilamiento vertical. */
+body.suite-integrated .suite-program-pane .suite-route-panel[hidden],
+body.suite-integrated .suite-program-pane .suite-route-panel[aria-hidden="true"]{
+  display:none!important;
+}
+body.suite-integrated .suite-program-pane .suite-route-panel.suite-route-active[aria-hidden="false"]{
+  display:block!important;
+}
+
+
+/* =========================================================
+   v1.0.0. Navegación macro/micro transversal
+   ========================================================= */
+.suite-program-pane .bslib-sidebar-layout > .sidebar .nav-pills{
+  gap:.25rem;
+}
+.suite-program-pane .bslib-sidebar-layout > .sidebar .nav-pills .nav-link{
+  font-weight:650;
+}
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs{
+  position:relative;
+  z-index:2;
+}
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs + .shiny-html-output,
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs + .card{
+  margin-top:.5rem;
+}
+
+
+/* v1.0.0. jerarquía de navegación más evidente */
+.suite-route-tabs,
+.allqu-macro-horizontal{
+  scroll-margin-top:1rem;
+}
+.suite-program-pane .nav-link{
+  transition:background-color .12s ease, box-shadow .12s ease;
+}
+.suite-program-pane .nav-link:focus-visible{
+  outline:3px solid rgba(49,92,125,.25);
+  outline-offset:2px;
+}
+
+
+/* Allqu Ayllu v1.0.0. Navegación estable y primera vista limpia. */
+body.suite-integrated .suite-route-header{display:none!important;}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-shell{padding-top:12px!important;}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-stepper{margin-top:0!important;}
+
+.suite-audience-note{margin:0 0 14px;padding:12px 14px;border:1px solid #dbe5ea;border-radius:10px;background:#f7fafb;}
+.suite-audience-note p{margin:.35rem 0 0;}
+
+
+/* Allqu Ayllu v1.0.0. Cierre UX. */
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-stepper{gap:6px!important;margin:0 0 8px!important;}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-step{padding:5px 9px!important;border-radius:9px!important;min-height:0!important;}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-step strong{font-size:.88rem!important;line-height:1.1!important;}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-step span,
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .aq-step small{font-size:.76rem!important;line-height:1.1!important;}
+/* Oculta numeración visual heredada de pasos. */
+body.suite-integrated .paso-icono{display:none!important;}
+/* Tablas APA comunes. */
+body.suite-integrated .tabla-apa table, body.suite-integrated table.tabla-apa{border-collapse:collapse!important;border-top:1.5px solid #20252b!important;border-bottom:1.5px solid #20252b!important;}
+body.suite-integrated .tabla-apa thead th{border-bottom:1px solid #4b5563!important;font-weight:600!important;background:#fff!important;}
+body.suite-integrated .tabla-apa td, body.suite-integrated .tabla-apa th{border-left:0!important;border-right:0!important;}
+.aq-export-row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.65rem 0;}
+
+
+/* =========================================================
+   v1.0.0 VISUAL FINAL
+   Escala tipográfica transversal para los cuatro programas.
+   ========================================================= */
+:root{
+  --allqu-font-program:1.12rem;
+  --allqu-font-program-sub:.86rem;
+  --allqu-font-tabs:.98rem;
+  --allqu-font-body:.96rem;
+  --allqu-font-section:1.35rem;
+  --allqu-font-card-title:1rem;
+}
+
+/* Identidad del programa activa. */
+body.suite-integrated .suite-active-program-name{
+  font-size:var(--allqu-font-program)!important;
+  line-height:1.1!important;
+}
+body.suite-integrated .suite-active-program-description{
+  font-size:var(--allqu-font-program-sub)!important;
+  line-height:1.15!important;
+}
+
+/* Pestañas macro: misma altura, cuerpo y peso en Allqucha, Allqu, Hatun y Yupaq. */
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .allqucha-main-tabs .nav-link,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .allqu-macro-horizontal .nav-link,
+body.suite-integrated .suite-program-pane[data-program="hatun"] .hatun-route-tabs .nav-link,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .yupaq-route-tabs .nav-link{
+  font-size:var(--allqu-font-tabs)!important;
+  font-weight:700!important;
+  line-height:1.15!important;
+  min-height:40px!important;
+  padding:.58rem .95rem!important;
+}
+
+/* Texto base de las cuatro áreas. */
+body.suite-integrated .suite-program-pane[data-program="allqucha"],
+body.suite-integrated .suite-program-pane[data-program="allqu"],
+body.suite-integrated .suite-program-pane[data-program="hatun"],
+body.suite-integrated .suite-program-pane[data-program="yupaq"]{
+  font-size:var(--allqu-font-body)!important;
+}
+
+/* Encabezados contextuales y títulos principales de pantalla. */
+body.suite-integrated .suite-program-pane .barra-contextual h1,
+body.suite-integrated .suite-program-pane .barra-contextual h2,
+body.suite-integrated .suite-program-pane .suite-route-panel > h1,
+body.suite-integrated .suite-program-pane .suite-route-panel > h2{
+  font-size:var(--allqu-font-section)!important;
+  line-height:1.2!important;
+  margin-top:0!important;
+}
+body.suite-integrated .suite-program-pane .barra-contextual p{
+  font-size:var(--allqu-font-body)!important;
+  line-height:1.5!important;
+}
+
+/* Encabezados de tarjetas principales. */
+body.suite-integrated .suite-program-pane .card-header{
+  font-size:var(--allqu-font-card-title)!important;
+  line-height:1.25!important;
+}
+
+/* Las pestañas internas de resultados son deliberadamente un nivel menores. */
+body.suite-integrated .suite-program-pane .tab-content .nav-tabs .nav-link,
+body.suite-integrated .suite-program-pane .tab-content .nav-pills .nav-link{
+  font-size:.92rem;
+}
+
+@media (max-width:900px){
+  :root{
+    --allqu-font-tabs:.92rem;
+    --allqu-font-section:1.22rem;
+  }
+}
+
+
+/* =========================================================
+   v1.0.0 PUBLICATION POLISH
+   Hatun Allqu como patrón de navegación interna.
+   ========================================================= */
+
+:root{
+  --allqu-tab-active:#315C7D;
+  --allqu-tab-inactive:#12B89C;
+  --allqu-tab-text:#FFFFFF;
+}
+
+/* Un solo lenguaje visual para las pestañas macro de los cuatro programas. */
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .allqucha-main-tabs .nav-link,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .allqu-macro-horizontal .nav-link,
+body.suite-integrated .suite-program-pane[data-program="hatun"] .hatun-route-tabs .nav-link,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .yupaq-route-tabs .nav-link{
+  color:var(--allqu-tab-inactive)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:.45rem .45rem 0 0!important;
+  min-height:40px!important;
+  padding:.58rem 1rem!important;
+  font-size:.98rem!important;
+  font-weight:750!important;
+  box-shadow:none!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .allqucha-main-tabs .nav-link.active,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .allqu-macro-horizontal .nav-link.active,
+body.suite-integrated .suite-program-pane[data-program="hatun"] .hatun-route-tabs .nav-link.active,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .yupaq-route-tabs .nav-link.active{
+  color:var(--allqu-tab-text)!important;
+  background:var(--allqu-tab-active)!important;
+  border-color:var(--allqu-tab-active)!important;
+  box-shadow:0 5px 12px rgba(49,92,125,.18)!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .allqucha-main-tabs .nav-link:not(.active):hover,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .allqu-macro-horizontal .nav-link:not(.active):hover,
+body.suite-integrated .suite-program-pane[data-program="hatun"] .hatun-route-tabs .nav-link:not(.active):hover,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .yupaq-route-tabs .nav-link:not(.active):hover{
+  background:rgba(18,184,156,.07)!important;
+}
+
+/* Aire breve entre navegación y contenido, sin crear huecos. */
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .allqucha-main-tabs > .tab-content,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .allqu-macro-horizontal > .tab-content{
+  padding-top:1rem!important;
+}
+body.suite-integrated .suite-program-pane[data-program="hatun"] .hatun-route-tabs + *,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .yupaq-route-tabs + *{
+  margin-top:1rem!important;
+}
+
+/* Allqucha. Tres formas de entrada visibles sin convertir la pantalla en un tutorial. */
+.aq-entry-guide{
+  margin:0 0 1rem;
+  padding:.9rem 1rem;
+  border:1px solid #DCE5EB;
+  border-radius:12px;
+  background:#F8FBFD;
+}
+.aq-entry-title{
+  margin-bottom:.65rem;
+  color:#234F73;
+}
+.aq-entry-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.7rem;
+}
+.aq-entry-option{
+  min-width:0;
+  padding:.75rem .8rem;
+  border:1px solid #E3E9EE;
+  border-radius:10px;
+  background:#FFFFFF;
+}
+.aq-entry-option strong{
+  display:block;
+  margin-bottom:.25rem;
+  color:#243746;
+}
+.aq-entry-option p{
+  margin:0 0 .55rem;
+  color:#5E6F7B;
+  line-height:1.4;
+}
+
+/* Bienvenida. Ruta de entrada breve y explícita. */
+.suite-start-guide{
+  margin:0 0 14px;
+  padding:14px;
+  border:1px solid #D8E3EA;
+  border-radius:12px;
+  background:#F7FAFC;
+}
+.suite-start-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:9px;
+}
+.suite-start-option{
+  padding:12px 13px;
+  border:1px solid #E2E8ED;
+  border-radius:10px;
+  background:#FFFFFF;
+}
+.suite-start-option h4{
+  margin:0 0 .35rem;
+  font-size:1rem;
+  color:#234F73;
+}
+.suite-start-option p{
+  margin:0 0 .55rem;
+  color:#5E6F7B;
+  line-height:1.4;
+}
+
+/* Estados vacíos: informan sin ocupar media pantalla. */
+body.suite-integrated .suite-program-pane[data-program="allqu"] .tarjeta-inicial{
+  min-height:0!important;
+  padding:1rem 1.1rem!important;
+  margin:.6rem 0!important;
+  text-align:left!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqu"] .tarjeta-inicial-icono{
+  display:inline-block!important;
+  margin:0 .45rem 0 0!important;
+  font-size:1.25rem!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqu"] .tarjeta-inicial h3{
+  display:inline!important;
+  font-size:1.05rem!important;
+  margin:0!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqu"] .tarjeta-inicial p{
+  margin:.45rem 0 0!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqu"] .tarjeta-inicial .flujo-mini{
+  margin-top:.55rem!important;
+}
+
+/* =========================================================
+   APA en pantalla
+   Solo línea superior, debajo del encabezado y al final.
+   ========================================================= */
+body.suite-integrated .tabla-navegable,
+body.suite-integrated .tabla-apa{
+  max-width:100%!important;
+  overflow-x:auto!important;
+}
+body.suite-integrated .tabla-apa table,
+body.suite-integrated table.tabla-apa,
+body.suite-integrated table.dataTable.tabla-apa{
+  width:auto!important;
+  max-width:none!important;
+  margin:.35rem auto .7rem!important;
+  border-collapse:collapse!important;
+  border-top:1.5px solid #20252B!important;
+  border-bottom:1.5px solid #20252B!important;
+  table-layout:auto!important;
+  background:#FFFFFF!important;
+}
+body.suite-integrated .tabla-apa thead,
+body.suite-integrated table.tabla-apa thead{
+  border:0!important;
+}
+body.suite-integrated .tabla-apa thead th,
+body.suite-integrated table.tabla-apa thead th{
+  padding:.5rem .7rem!important;
+  border-top:0!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-bottom:1px solid #4B5563!important;
+  background:#FFFFFF!important;
+  box-shadow:none!important;
+  white-space:nowrap!important;
+}
+body.suite-integrated .tabla-apa tbody tr,
+body.suite-integrated .tabla-apa tbody td,
+body.suite-integrated table.tabla-apa tbody tr,
+body.suite-integrated table.tabla-apa tbody td{
+  border:0!important;
+  border-top:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  background:#FFFFFF!important;
+}
+body.suite-integrated .tabla-apa tbody td,
+body.suite-integrated table.tabla-apa tbody td{
+  padding:.42rem .7rem!important;
+  vertical-align:top!important;
+}
+body.suite-integrated .tabla-apa tbody td:first-child,
+body.suite-integrated table.tabla-apa tbody td:first-child{
+  text-align:left!important;
+  white-space:normal!important;
+}
+body.suite-integrated .tabla-apa td.dt-type-numeric,
+body.suite-integrated .tabla-apa th.dt-type-numeric,
+body.suite-integrated table.tabla-apa td.dt-type-numeric,
+body.suite-integrated table.tabla-apa th.dt-type-numeric{
+  text-align:right!important;
+}
+body.suite-integrated .tabla-apa.table-striped > tbody > tr:nth-of-type(odd) > *,
+body.suite-integrated table.dataTable.tabla-apa.stripe > tbody > tr.odd > *,
+body.suite-integrated table.dataTable.tabla-apa.display > tbody > tr.odd > *{
+  box-shadow:none!important;
+  background:#FFFFFF!important;
+}
+
+/* DataTables APA compactas, similares a una tabla ajustada al contenido. */
+body.suite-integrated .dataTables_wrapper:has(table.tabla-apa){
+  width:fit-content!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  overflow-x:auto!important;
+}
+body.suite-integrated .dataTables_wrapper:has(table.tabla-apa) .dataTables_scroll{
+  max-width:100%!important;
+}
+body.suite-integrated .dataTables_wrapper:has(table.tabla-apa) .dataTables_scrollBody,
+body.suite-integrated .dataTables_wrapper:has(table.tabla-apa) .dataTables_scrollHead{
+  width:auto!important;
+  max-width:100%!important;
+}
+
+/* Figuras: presencia suficiente, sin ocupar la pantalla completa por defecto. */
+body.suite-integrated .suite-program-pane .shiny-plot-output{
+  width:100%!important;
+  height:clamp(360px,52vh,650px)!important;
+  min-height:360px!important;
+}
+body.suite-integrated .suite-program-pane .panel-grafico{
+  height:clamp(360px,52vh,650px)!important;
+  min-height:360px!important;
+}
+
+/* Menos sensación de caja dentro de caja en resultados. */
+body.suite-integrated .suite-program-pane .tab-content .card.card-seccion{
+  box-shadow:none!important;
+}
+body.suite-integrated .suite-program-pane .tab-content .card.card-seccion + .card.card-seccion{
+  margin-top:.8rem!important;
+}
+
+@media(max-width:900px){
+  .aq-entry-grid,
+  .suite-start-grid{
+    grid-template-columns:1fr!important;
+  }
+}
+
+
+
+
+/* ==========================================================
+   v1.0.0. SHELL RAÍZ DE TRES BARRAS
+   Las pestañas visibles viven en el shell raíz, fuera del
+   contenido de Allqucha, Allqu, Hatun y Yupaq.
+   ========================================================== */
+
+:root{
+  --allqu-navbar-height:54px;
+  --allqu-program-height:52px;
+  --allqu-tabs-height:52px;
+  --allqu-fixed-header-height:158px;
+}
+
+/* Barra 2 y barra 3 comparten el mismo shell raíz. */
+body.suite-integrated .suite-shell-secondary{
+  position:fixed!important;
+  top:var(--allqu-navbar-height)!important;
+  left:0!important;
+  right:0!important;
+  height:calc(var(--allqu-program-height) + var(--allqu-tabs-height))!important;
+  min-height:calc(var(--allqu-program-height) + var(--allqu-tabs-height))!important;
+  z-index:2990!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* Barra 2. */
+body.suite-integrated .suite-active-program-strip{
+  position:absolute!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  height:var(--allqu-program-height)!important;
+  min-height:var(--allqu-program-height)!important;
+  z-index:2!important;
+}
+
+/* Barra 3. Es un elemento raíz, no pertenece al scroll del programa. */
+body.suite-integrated .suite-fixed-tabs-host{
+  position:absolute!important;
+  top:var(--allqu-program-height)!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  height:var(--allqu-tabs-height)!important;
+  min-height:var(--allqu-tabs-height)!important;
+  z-index:3!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:flex-end!important;
+  gap:.28rem!important;
+  margin:0!important;
+  padding:.28rem 1.15rem 0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  background:#fff!important;
+  border-bottom:1px solid var(--allqu-border)!important;
+  box-shadow:0 1px 2px rgba(24,45,61,.06)!important;
+  box-sizing:border-box!important;
+}
+body.suite-integrated .suite-fixed-tabs-host:empty{
+  visibility:hidden!important;
+}
+body.suite-integrated .suite-fixed-tabs-host .suite-fixed-tab{
+  flex:0 0 auto!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:.58rem 1rem!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:.45rem .45rem 0 0!important;
+  background:transparent!important;
+  color:#12B89C!important;
+  font-size:.98rem!important;
+  font-weight:750!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+}
+body.suite-integrated .suite-fixed-tabs-host .suite-fixed-tab.active{
+  color:#fff!important;
+  background:#315C7D!important;
+  box-shadow:0 5px 12px rgba(49,92,125,.18)!important;
+}
+
+/* Las pestañas originales siguen en el DOM para Shiny/Bootstrap,
+   pero no participan de la composición ni del scroll. */
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav{
+  display:none!important;
+  position:static!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:auto!important;
+}
+
+/* El contenido empieza una sola vez debajo de las tres barras. */
+body.suite-integrated .navbar + .tab-content{
+  padding-top:var(--allqu-fixed-header-height)!important;
+}
+body.suite-integrated .suite-program-pane[data-program="allqucha"] .suite-main-tabs > .tab-content,
+body.suite-integrated .suite-program-pane[data-program="allqu"] .suite-main-tabs > .tab-content{
+  padding-top:.7rem!important;
+}
+body.suite-integrated .suite-program-pane[data-program="hatun"] .suite-module-page,
+body.suite-integrated .suite-program-pane[data-program="yupaq"] .suite-module-page{
+  padding-top:.7rem!important;
+}
+
+/* Ningún ancestro del programa crea un sistema alterno de scroll/apilamiento. */
+body.suite-integrated .suite-program-pane,
+body.suite-integrated .suite-module-page,
+body.suite-integrated .suite-module-main,
+body.suite-integrated .aq-shell,
+body.suite-integrated .allqu-macro-horizontal,
+body.suite-integrated .allqucha-main-tabs{
+  isolation:auto!important;
+  contain:none!important;
+  transform:none!important;
+  overflow:visible!important;
+}
+
+@media(max-width:900px){
+  :root{
+    --allqu-navbar-height:88px;
+    --allqu-program-height:52px;
+    --allqu-tabs-height:52px;
+    --allqu-fixed-header-height:192px;
+  }
+  body.suite-integrated .suite-fixed-tabs-host{
+    padding-left:.55rem!important;
+    padding-right:.55rem!important;
+  }
+  body.suite-integrated .suite-fixed-tabs-host .suite-fixed-tab{
+    font-size:.92rem!important;
+    padding-left:.78rem!important;
+    padding-right:.78rem!important;
+  }
+}
+
+
+/* ==========================================================
+   v1.0.0 FINAL. TRES BARRAS REALES, SIN CLONAR PESTAÑAS
+   La tercera barra es el nav real de cada programa.
+   Este bloque es la única autoridad final para el shell.
+   ========================================================== */
+:root{
+  --allqu-navbar-height:54px;
+  --allqu-program-height:52px;
+  --allqu-tabs-height:48px;
+  --allqu-fixed-header-height:154px;
+  --allqu-font-program:1.05rem;
+  --allqu-font-program-sub:.82rem;
+  --allqu-font-tabs:.90rem;
+  --allqu-font-body:.90rem;
+  --allqu-font-section:1.18rem;
+  --allqu-font-card-title:.98rem;
+}
+
+/* Barra 2 vuelve a tener únicamente su propia altura. */
+body.suite-integrated .suite-shell-secondary{
+  position:fixed!important;
+  top:var(--allqu-navbar-height)!important;
+  left:0!important;right:0!important;
+  height:var(--allqu-program-height)!important;
+  min-height:var(--allqu-program-height)!important;
+  overflow:visible!important;
+  z-index:2990!important;
+  background:var(--allqu-primary)!important;
+}
+body.suite-integrated .suite-active-program-strip{
+  position:static!important;
+  height:var(--allqu-program-height)!important;
+  min-height:var(--allqu-program-height)!important;
+}
+
+/* No existe una barra clonada. */
+body.suite-integrated .suite-fixed-tabs-host{display:none!important;}
+
+/* Barra 3: el NAV REAL. Siempre visible y fuera del desplazamiento. */
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav{
+  display:flex!important;
+  position:fixed!important;
+  top:calc(var(--allqu-navbar-height) + var(--allqu-program-height))!important;
+  left:0!important;right:0!important;
+  width:100%!important;
+  height:var(--allqu-tabs-height)!important;
+  min-height:var(--allqu-tabs-height)!important;
+  z-index:2980!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:flex-end!important;
+  gap:.20rem!important;
+  margin:0!important;
+  padding:.20rem 1rem 0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:1px solid var(--allqu-border)!important;
+  box-shadow:0 1px 2px rgba(24,45,61,.05)!important;
+  box-sizing:border-box!important;
+  visibility:visible!important;
+  opacity:1!important;
+  transform:none!important;
+}
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav .nav-link{
+  min-height:38px!important;
+  padding:.48rem .90rem!important;
+  font-size:var(--allqu-font-tabs)!important;
+  line-height:1.1!important;
+}
+
+/* El contenido comienza exactamente debajo de las tres barras. */
+body.suite-integrated .navbar + .tab-content{
+  padding-top:var(--allqu-fixed-header-height)!important;
+}
+
+/* Escala común más compacta. */
+body.suite-integrated .suite-program-pane,
+body.suite-integrated .suite-program-pane p,
+body.suite-integrated .suite-program-pane li,
+body.suite-integrated .suite-program-pane label,
+body.suite-integrated .suite-program-pane .form-control,
+body.suite-integrated .suite-program-pane .form-select,
+body.suite-integrated .suite-program-pane .btn{
+  font-size:var(--allqu-font-body)!important;
+}
+body.suite-integrated .suite-active-program-name{font-size:var(--allqu-font-program)!important;}
+body.suite-integrated .suite-active-program-description{font-size:var(--allqu-font-program-sub)!important;}
+body.suite-integrated .suite-program-pane h1,
+body.suite-integrated .suite-program-pane h2{font-size:var(--allqu-font-section)!important;}
+body.suite-integrated .suite-program-pane h3,
+body.suite-integrated .suite-program-pane h4,
+body.suite-integrated .suite-program-pane .card-header{font-size:var(--allqu-font-card-title)!important;}
+
+@media(max-width:900px){
+  :root{
+    --allqu-navbar-height:88px;
+    --allqu-program-height:52px;
+    --allqu-tabs-height:48px;
+    --allqu-fixed-header-height:188px;
+    --allqu-font-tabs:.86rem;
+    --allqu-font-body:.88rem;
+  }
+  body.suite-integrated .suite-program-pane .suite-main-tabs > .nav{
+    padding-left:.5rem!important;padding-right:.5rem!important;
+  }
+}
+
+/* ==========================================================
+   v1.0.0 SHELL DEFINITIVO 2026-08-20
+   Corrección estructural: bslib::navset_pill() envuelve el UL
+   real en .tabbable. La regla anterior buscaba > .nav y por eso
+   no encontraba la barra de pestañas en el DOM real.
+   ========================================================== */
+:root{
+  --allqu-navbar-height:54px;
+  --allqu-program-height:52px;
+  --allqu-tabs-height:48px;
+  --allqu-fixed-header-height:154px;
+  --allqu-font-tabs:.90rem;
+  --allqu-font-body:.90rem;
+}
+
+/* Reservar físicamente el espacio de las tres barras fijas. */
+body.suite-integrated{
+  padding-top:var(--allqu-fixed-header-height)!important;
+  font-size:var(--allqu-font-body)!important;
+}
+
+/* La tercera barra es el UL real generado por navset_pill.
+   Se contemplan ambas estructuras para compatibilidad bslib. */
+body.suite-integrated .suite-program-pane .suite-main-tabs > .tabbable > .nav,
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav{
+  display:flex!important;
+  position:fixed!important;
+  top:calc(var(--allqu-navbar-height) + var(--allqu-program-height))!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  height:var(--allqu-tabs-height)!important;
+  min-height:var(--allqu-tabs-height)!important;
+  z-index:2985!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:flex-end!important;
+  gap:.20rem!important;
+  margin:0!important;
+  padding:.20rem 1rem 0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:1px solid var(--allqu-border)!important;
+  border-radius:0!important;
+  box-shadow:0 1px 2px rgba(24,45,61,.05)!important;
+  visibility:visible!important;
+  opacity:1!important;
+  transform:none!important;
+}
+
+body.suite-integrated .suite-program-pane .suite-main-tabs > .tabbable > .nav .nav-link,
+body.suite-integrated .suite-program-pane .suite-main-tabs > .nav .nav-link{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-height:38px!important;
+  margin:0!important;
+  padding:.48rem .90rem!important;
+  font-size:var(--allqu-font-tabs)!important;
+  font-weight:700!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+
+/* El wrapper de las pestañas no crea otra barra, margen ni scroll. */
+body.suite-integrated .suite-main-tabs{
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+body.suite-integrated .suite-main-tabs > .tabbable{
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  overflow:visible!important;
+}
+
+/* El espacio ya lo reserva BODY: no duplicarlo en el tab-content exterior. */
+body.suite-integrated .navbar + .tab-content,
+body.suite-integrated > .tab-content{
+  padding-top:0!important;
+}
+
+/* Tipografía común compacta. No altera tamaños de gráficos ni tarjetas. */
+body.suite-integrated .navbar-nav .nav-link{font-size:.90rem!important;}
+body.suite-integrated .navbar-brand{font-size:1rem!important;}
+body.suite-integrated .navbar-brand small{font-size:.72rem!important;}
+body.suite-integrated .suite-active-program-name{font-size:1.02rem!important;}
+body.suite-integrated .suite-active-program-description{font-size:.80rem!important;}
+body.suite-integrated .suite-program-pane,
+body.suite-integrated .suite-program-pane p,
+body.suite-integrated .suite-program-pane li,
+body.suite-integrated .suite-program-pane label,
+body.suite-integrated .suite-program-pane .form-control,
+body.suite-integrated .suite-program-pane .form-select,
+body.suite-integrated .suite-program-pane .btn{font-size:var(--allqu-font-body)!important;}
+body.suite-integrated .suite-program-pane h1,
+body.suite-integrated .suite-program-pane h2{font-size:1.18rem!important;}
+body.suite-integrated .suite-program-pane h3,
+body.suite-integrated .suite-program-pane h4,
+body.suite-integrated .suite-program-pane .card-header{font-size:.98rem!important;}
+
+@media(max-width:900px){
+  :root{
+    --allqu-navbar-height:88px;
+    --allqu-program-height:52px;
+    --allqu-tabs-height:48px;
+    --allqu-fixed-header-height:188px;
+    --allqu-font-tabs:.86rem;
+    --allqu-font-body:.88rem;
+  }
+}
+
+
+/* ==========================================================
+   v1.0.0. FORMATO COMÚN "CÓMO USAR"
+   ========================================================== */
+body.suite-integrated .como-usar-cabecera{
+  margin:0 0 .8rem!important;
+  padding:1rem 1.15rem!important;
+  border-top:4px solid #315C7D!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 2px 10px rgba(35,55,70,.05)!important;
+}
+body.suite-integrated .como-usar-cabecera h2{
+  margin:0 0 .3rem!important;
+  font-size:1.34rem!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  color:#234F73!important;
+}
+body.suite-integrated .como-usar-cabecera p{
+  margin:0!important;
+  font-size:.96rem!important;
+  line-height:1.48!important;
+  color:#566773!important;
+}
+body.suite-integrated .como-usar-card{
+  margin:0 0 1rem!important;
+  border:1px solid #DCE5EB!important;
+  border-radius:12px!important;
+  box-shadow:none!important;
+}
+body.suite-integrated .como-usar-card .card-header{
+  padding:.72rem 1rem!important;
+  font-size:1rem!important;
+  font-weight:800!important;
+  color:#234F73!important;
+  background:#F8FAFC!important;
+}
+body.suite-integrated .como-usar-card .card-body{
+  padding:.9rem 1rem 1rem!important;
+}
+body.suite-integrated .como-usar-card ol{
+  margin:0 0 .55rem 1.15rem!important;
+  padding:0!important;
+}
+body.suite-integrated .como-usar-card li{
+  margin:.25rem 0!important;
+  line-height:1.42!important;
+}
+
+
+/* ==========================================================
+   v1.0.7 · PÁGINAS GLOBALES DE LA SUITE
+   Guía, Casos y Acerca de no pertenecen a Allqucha/Allqu/Hatun/Yupaq.
+   Se oculta la barra secundaria de programa y se reserva solo la navbar.
+   ========================================================== */
+body.suite-integrated.suite-global-page{
+  padding-top:var(--allqu-navbar-height)!important;
+}
+body.suite-integrated.suite-global-page .suite-shell-secondary{
+  display:none!important;
+}
+body.suite-integrated.suite-global-page .suite-guia-pane,
+body.suite-integrated.suite-global-page .suite-cases-pane,
+body.suite-integrated.suite-global-page .suite-acerca-pane{
+  margin:0!important;
+  padding:0!important;
+}
+
+/* ==========================================================
+   v1.0.8 · JERARQUÍA VISUAL FUERTE DE LA GUÍA
+   Selectores deliberadamente específicos para que la tipografía
+   general de .suite-program-pane no aplaste los niveles de la guía.
+   ========================================================== */
+body.suite-integrated .suite-guia-pane .guia-wrap{
+  max-width:1120px!important;
+  margin:0 auto!important;
+  padding:28px 30px 52px!important;
+}
+body.suite-integrated .suite-guia-pane .guia-wrap > h3{
+  display:block!important;
+  margin:42px 0 18px!important;
+  padding:13px 16px!important;
+  font-size:1.38rem!important;
+  line-height:1.28!important;
+  font-weight:780!important;
+  color:#23313d!important;
+  background:#f7f9fb!important;
+  border:1px solid #dfe6ec!important;
+  border-left:5px solid #315C7D!important;
+  border-radius:9px!important;
+  letter-spacing:0!important;
+}
+body.suite-integrated .suite-guia-pane .guia-wrap > h4{
+  display:block!important;
+  margin:30px 0 13px!important;
+  padding:0 0 8px!important;
+  font-size:1.15rem!important;
+  line-height:1.32!important;
+  font-weight:760!important;
+  color:#315C7D!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:2px solid #d9e2e8!important;
+  border-radius:0!important;
+}
+body.suite-integrated .suite-guia-pane .guia-wrap > p{
+  margin:0 0 15px!important;
+  font-size:.99rem!important;
+  line-height:1.58!important;
+}
+body.suite-integrated .suite-guia-pane .guia-wrap > details{
+  margin:10px 0!important;
+  padding:10px 14px!important;
+  border:1px solid #e0e6eb!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+body.suite-integrated .suite-guia-pane .guia-wrap > details > summary{
+  font-size:.99rem!important;
+  font-weight:700!important;
+  line-height:1.42!important;
+  color:#27343f!important;
+}
+body.suite-integrated .suite-guia-pane .guia-table{
+  margin:15px 0 30px!important;
+}
+body.suite-integrated .suite-guia-pane .guia-note,
+body.suite-integrated .suite-guia-pane .guia-ok{
+  margin:18px 0 24px!important;
+}
+@media(max-width:800px){
+  body.suite-integrated .suite-guia-pane .guia-wrap{padding:18px 16px 38px!important;}
+  body.suite-integrated .suite-guia-pane .guia-wrap > h3{font-size:1.24rem!important;margin-top:34px!important;}
+}
+
+/* ==========================================================
+   v1.0.14. DESCRIPTIVOS INTUITIVOS
+   Tablas y gráficos se separan visualmente por grupo.
+   ========================================================== */
+body.suite-integrated .aq-desc-intro{
+  margin:0 0 .8rem;
+  padding:.72rem .9rem;
+  border-left:4px solid #20B89A;
+  background:#F6FAFC;
+  border-radius:8px;
+}
+body.suite-integrated .aq-desc-intro strong{display:block;color:#234F73;font-size:1.02rem;margin-bottom:.15rem;}
+body.suite-integrated .aq-desc-intro p{margin:0;color:#5B6C78;font-size:.92rem;}
+body.suite-integrated .aq-desc-group-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:.85rem;
+  align-items:start;
+}
+body.suite-integrated .aq-desc-group-card,
+body.suite-integrated .aq-desc-group-plot{
+  min-width:0;
+  margin:0!important;
+  border:1px solid #DCE5EB!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  overflow:hidden;
+}
+body.suite-integrated .aq-desc-group-card .card-header,
+body.suite-integrated .aq-desc-group-plot .card-header{
+  padding:.65rem .8rem!important;
+  background:#F8FAFC!important;
+  color:#234F73!important;
+  font-weight:750!important;
+}
+body.suite-integrated .aq-desc-table{
+  width:auto!important;
+  max-width:100%!important;
+  margin:.2rem 0!important;
+  font-size:.91rem!important;
+}
+body.suite-integrated .aq-desc-table th,
+body.suite-integrated .aq-desc-table td{
+  padding:.38rem .6rem!important;
+  white-space:nowrap;
+}
+body.suite-integrated .aq-desc-table thead th{
+  border-top:1px solid #2D3943!important;
+  border-bottom:1px solid #2D3943!important;
+}
+body.suite-integrated .aq-desc-table tbody td{border-bottom:0!important;}
+body.suite-integrated .aq-desc-table tbody tr:last-child td{border-bottom:1px solid #2D3943!important;}
+body.suite-integrated .aq-desc-group-plot .aq-plot-download{
+  display:flex;
+  justify-content:flex-end;
+  padding:.45rem .7rem 0;
+}
+@media(max-width:900px){
+  body.suite-integrated .aq-desc-group-grid{grid-template-columns:1fr;}
+}
+
+
+/* ==========================================================
+   v1.0.20. Mascotas, Estado y Descriptivos categóricos
+   ========================================================== */
+body.suite-integrated .suite-welcome-mascot-wrap{
+  display:flex; justify-content:center; margin:.15rem 0 .8rem;
+}
+body.suite-integrated .suite-welcome-mascot{
+  width:min(230px,42vw); height:auto; display:block; border-radius:50%;
+}
+body.suite-integrated .suite-active-program-identity{
+  display:flex; align-items:center; gap:.48rem;
+}
+body.suite-integrated .suite-top-mascot{
+  width:30px; height:30px; object-fit:cover; border-radius:50%;
+  flex:0 0 30px; background:#fff;
+}
+body.suite-integrated .aq-desc-status{margin:0!important;}
+body.suite-integrated .aq-desc-status-complete{
+  border-color:#B9DDCF!important; background:#F2FBF7!important; color:#245C48!important;
+}
+body.suite-integrated .aq-desc-status-dot{
+  display:inline-block; width:.58rem; height:.58rem; margin-right:.42rem;
+  border-radius:50%; background:#20B89A; vertical-align:.03rem;
+}
+body.suite-integrated .aq-desc-group-plot .shiny-plot-output{max-width:100%;}
+
+
+/* ==========================================================
+   v1.0.40. Pulido visual final de figuras
+   Claro para contexto, medio para datos, oscuro para énfasis
+   y turquesa para contraste o hallazgo.
+   ========================================================== */
+body.suite-integrated .suite-program-pane .card:has(.shiny-plot-output) .card-body{
+  padding:1.15rem 1.25rem 1.35rem!important;
+  background:#FFFFFF!important;
+}
+body.suite-integrated .suite-program-pane .shiny-plot-output{
+  margin:.65rem 0 .9rem!important;
+  background:#FFFFFF!important;
+}
+body.suite-integrated .suite-program-pane .panel-grafico,
+body.suite-integrated .aq-plot-panel{
+  background:#FFFFFF!important;
+  border-radius:12px!important;
+}
+body.suite-integrated .aq-plot-panel{
+  padding:.5rem .7rem .8rem!important;
+}
+body.suite-integrated .aq-plot-hint{
+  color:#667784!important;
+  margin:.15rem .2rem .55rem!important;
+}
+body.suite-integrated .aq-plot-hint strong{
+  color:#203F59!important;
+}
+
+/* v1.1.0 · andamiaje y puente hacia R */
+.puente-r{background:#fff;border:1px solid #dbe5eb;border-left:5px solid #20B89A;border-radius:10px;padding:16px 18px;margin:12px 0 18px;}
+.puente-r h4{color:#203F59;margin-top:0}.puente-r-pasos{background:#f7fafb;border-radius:8px;padding:11px 14px;margin:10px 0}.puente-r-pasos ol{margin-bottom:0}.puente-r pre{max-height:460px;overflow:auto;background:#f6f8fa;border:1px solid #e0e6eb;border-radius:8px;padding:12px}.puente-r-explicacion{margin-top:10px}.interpretacion-guiada{display:grid;gap:10px}.interpretacion-bloque{border-left:4px solid #315C7D;background:#f8fafb;padding:10px 14px;border-radius:6px}.suite-bridge-note{margin:14px 0 18px;padding:14px 16px;background:#f2fbf9;border:1px solid #cfe9e3;border-left:5px solid #20B89A;border-radius:10px}.suite-bridge-note p{margin:.45rem 0}.yupaq-result-tabs .card-body{overflow:visible}.nota-metodologica{position:static!important;float:none!important;max-width:none!important;}
+
+
+/* Capa contextual: ejemplo de investigación de aula */
+.aula-ayuda-plegable { margin: .65rem 0 1rem; border: 1px solid #d7e4e8; border-radius: 10px; background: #f8fbfc; }
+.aula-ayuda-plegable > summary { cursor: pointer; padding: .75rem .9rem; font-weight: 700; color: #174f70; }
+.aula-ayuda-plegable[open] > summary { border-bottom: 1px solid #e1ecef; }
+.aula-ayuda-contenido { padding: .85rem 1rem .95rem; }
+.aula-ayuda-contenido p { margin-bottom: .55rem; }
+.aula-dos-caminos { margin-top: .7rem; padding: .65rem .75rem; background: rgba(255,255,255,.7); border-radius: 8px; }
+
+/* v1.1.1 · gráficos y lectura */
+.lectura-grafico{margin-top:14px;border:1px solid #d9e3e8;border-radius:10px;background:#fbfcfd;padding:0}
+.lectura-grafico>summary{cursor:pointer;padding:11px 14px;color:#203F59}
+.lectura-grafico-contenido{padding:0 14px 12px 14px}
+.lectura-grafico-contenido p{margin:.5rem 0}
+.lectura-grafico .uso-grafico{border-left:4px solid #20B89A;padding-left:10px;color:#455a64}
+
+/* ============================================================
+   v1.1.2 · Salidas APA, lectura narrativa y estabilidad Yupaq
+   ============================================================ */
+body.suite-integrated .interpretacion-guiada{display:grid;gap:16px;margin:12px 0 18px;clear:both}
+body.suite-integrated .interpretacion-bloque{padding:16px 20px!important;border-radius:14px!important;border-left:6px solid #2F8B68!important;background:#EFF8F4!important;box-shadow:none!important}
+body.suite-integrated .interpretacion-bloque h5{margin:0 0 8px!important;font-weight:800;color:#202A30!important}
+body.suite-integrated .interpretacion-bloque p{margin:0!important;line-height:1.55;color:#263238!important}
+body.suite-integrated .interpretacion-bloque.interpretacion-limite{border-left-color:#C1842F!important;background:#FFF8E9!important}
+body.suite-integrated .interpretacion-bloque.interpretacion-decision{border-left-color:#234F73!important;background:#EEF4FB!important}
+body.suite-integrated .tabla-apa-contenedor{width:100%;max-width:100%;overflow-x:auto;overflow-y:visible;clear:both;margin:10px 0 24px;-webkit-overflow-scrolling:touch}
+body.suite-integrated .tabla-apa-pura{width:100%;min-width:680px;border-collapse:collapse!important;background:#fff;margin:0!important}
+body.suite-integrated .tabla-apa-pura thead th{border-top:1.6px solid #20252B!important;border-bottom:1px solid #20252B!important;border-left:0!important;border-right:0!important;padding:.62rem .72rem!important;background:#fff!important;color:#20252B!important;font-weight:700;vertical-align:bottom}
+body.suite-integrated .tabla-apa-pura tbody td{border-left:0!important;border-right:0!important;border-top:0!important;border-bottom:0!important;padding:.58rem .72rem!important;vertical-align:top;background:#fff!important}
+body.suite-integrated .tabla-apa-pura tbody tr:last-child td{border-bottom:1.6px solid #20252B!important}
+body.suite-integrated .nota-tabla-apa{font-size:.92rem;color:#5f6f78;margin:-10px 0 22px}
+body.suite-integrated table.tabla-apa,body.suite-integrated table.dataTable.tabla-apa{width:100%!important;border-top:1.6px solid #20252B!important;border-bottom:1.6px solid #20252B!important;background:#fff!important}
+body.suite-integrated table.tabla-apa thead th,body.suite-integrated table.dataTable.tabla-apa thead th{border-bottom:1px solid #20252B!important;border-left:0!important;border-right:0!important;background:#fff!important;color:#20252B!important}
+body.suite-integrated table.tabla-apa tbody td,body.suite-integrated table.dataTable.tabla-apa tbody td{border-left:0!important;border-right:0!important;border-top:0!important;background:#fff!important}
+body.suite-integrated .dataTables_wrapper{max-width:100%;clear:both}
+body.suite-integrated .dataTables_wrapper .dataTables_scroll{max-width:100%;overflow:visible!important}
+body.suite-integrated .dataTables_wrapper .dataTables_scrollHead,body.suite-integrated .dataTables_wrapper .dataTables_scrollBody{max-width:100%;overflow-x:auto!important}
+body.suite-integrated .dataTables_wrapper .dataTables_scrollHeadInner,body.suite-integrated .dataTables_wrapper .dataTables_scrollHeadInner table{width:100%!important}
+body.suite-integrated .aq-plot-panel{clear:both;display:block;width:100%;max-width:100%;margin:16px 0 24px}
+body.suite-integrated .aq-plot-download{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+body.suite-integrated .lectura-grafico{clear:both;margin-top:16px}
+body.suite-integrated .lectura-grafico-contenido{padding:12px 14px 16px!important}
+body.suite-integrated .marco-psicometrico-yupaq{margin:12px 0 18px;padding:15px 18px;border:1px solid #d7e4e8;border-left:6px solid #C1842F;border-radius:12px;background:#FFF8E9}
+body.suite-integrated .marco-psicometrico-yupaq h4{margin:0 0 8px;color:#203F59;font-weight:800}
+body.suite-integrated .marco-psicometrico-yupaq p{margin:.45rem 0}
+/* Las salidas DT de Yupaq deben ocupar su propio bloque y nunca superponerse. */
+body.suite-integrated [id^='yupaq-'] .dataTables_wrapper{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;clear:both!important;margin:8px 0 30px!important}
+body.suite-integrated [id^='yupaq-'] .dataTables_scroll{display:block!important;width:100%!important;height:auto!important;clear:both!important}
+body.suite-integrated [id^='yupaq-'] .dataTables_scrollBody{height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:visible!important}
+body.suite-integrated [id^='yupaq-'] table.dataTable{width:100%!important;min-width:760px!important;margin:0!important;position:relative!important}
+body.suite-integrated .resultado-tabla-bloque{display:block;position:relative;clear:both;width:100%;margin:8px 0 28px;overflow:visible}
+body.suite-integrated .resultado-tabla-bloque>h5{margin:0 0 10px!important;color:#203F59;font-weight:800}
+
+/* v1.1.2 · DT técnico Yupaq sin cabecera/cuerpo separados */
+body.suite-integrated [id^='yupaq-'] .dataTables_wrapper, .yupaq-result-tabs .dataTables_wrapper{overflow-x:auto!important;overflow-y:visible!important}
+body.suite-integrated [id^='yupaq-'] .dataTables_wrapper table.dataTable, .yupaq-result-tabs .dataTables_wrapper table.dataTable{min-width:720px!important;width:100%!important;position:relative!important}
+
+/* Conversión de datos y proyectos */
+[data-program="tariq"] .conv-shell { max-width: 80rem; margin-inline: auto; padding: 1rem; }
+[data-program="tariq"] .conv-hero,
+[data-program="tariq"] .conv-note { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+[data-program="tariq"] .conv-card { margin-bottom: 1rem; }
+[data-program="tariq"] .conv-security,
+[data-program="tariq"] .tariq-audience-card { margin-block: 1rem; padding: .875rem; border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius); }
+[data-program="tariq"] .conv-security { background: #fff7e0; color: #624800; }
+[data-program="tariq"] .conv-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; margin-block: 1rem; }
+[data-program="tariq"] .conv-stat { padding: .75rem; border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius); }
+[data-program="tariq"] .conv-stat strong { display: block; }
+[data-program="tariq"] .dataTables_wrapper { overflow-x: auto; }
+
+/* ==========================================================
+   v1.2.0. Bienvenida con la acción en la primera pantalla
+   ========================================================== */
+body.suite-integrated.suite-en-bienvenida{padding-top:0!important;}
+body.suite-integrated .suite-welcome-screen{padding:1.5rem 1rem 2.5rem;}
+body.suite-integrated .suite-welcome-page{padding:1.6rem 1.8rem;}
+.suite-welcome-hero{display:flex;align-items:center;gap:1.4rem;margin-bottom:1.2rem;}
+body.suite-integrated .suite-welcome-hero .suite-welcome-mascot{width:132px;height:132px;flex:0 0 132px;border-radius:50%;margin:0;}
+.suite-welcome-hero-text{min-width:0;}
+body.suite-integrated .suite-welcome-title{font-size:2.3rem;font-weight:700;color:#203F59;margin:0 0 .35rem;letter-spacing:.01em;}
+.suite-welcome-lead{font-size:1.12rem;color:#3c4f5c;margin:0 0 .5rem;line-height:1.45;}
+.suite-welcome-version{display:inline-block;font-size:.78rem;color:#5E6F7B;background:#eef3f6;border-radius:999px;padding:.12rem .6rem;}
+.suite-start-title{font-size:1.15rem;font-weight:700;color:#203F59;margin:0;}
+.suite-start-option{display:flex;flex-direction:column;}
+.suite-start-option p{flex:1 1 auto;}
+.suite-start-option .btn{margin-top:.35rem;}
+.suite-start-main{border:2px solid var(--allqu-primary,#315C7D)!important;box-shadow:0 4px 14px rgba(49,92,125,.12);}
+.suite-start-secondary{margin-top:.75rem;text-align:center;font-size:.92rem;}
+.suite-start-secondary a{color:#315C7D;text-decoration:underline;}
+.suite-welcome-more{margin-top:.8rem;border:1px solid #dbe5ea;border-radius:10px;background:#fbfcfd;padding:.65rem .9rem;}
+.suite-welcome-more > summary{cursor:pointer;font-weight:600;color:#234F73;}
+.suite-welcome-more[open] > summary{margin-bottom:.7rem;}
+.suite-welcome-more .suite-bridge-note,.suite-welcome-more .suite-audience-note{margin:0 0 .6rem;}
+.suite-save-note p{margin:.25rem 0 0;}
+@media (max-width:720px){
+  .suite-welcome-hero{flex-direction:column;text-align:center;}
+  .suite-start-grid{grid-template-columns:1fr!important;}
+}
+
+/* Destacar el importador al llegar desde «Cargar mi base de datos». */
+.card.suite-destacar{box-shadow:0 0 0 3px rgba(32,184,154,.55),0 6px 18px rgba(32,184,154,.18)!important;transition:box-shadow .4s ease;}
+
+/* ==========================================================
+   v1.2.0. Resultados más claros en Allqu
+   ========================================================== */
+/* Selector de tipo de relación/comparación: horizontal y compacto. */
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs{display:inline-block;max-width:100%;padding:.3rem!important;}
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs .nav{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:.3rem!important;}
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs .nav-item{flex:0 0 auto!important;width:auto!important;}
+body.suite-integrated .suite-program-pane[data-program] .aq-macro-tabs .nav-link{width:auto!important;justify-content:center!important;min-height:36px!important;padding:.4rem 1rem!important;border-radius:999px!important;}
+
+/* Resultado principal. */
+.resultado-principal{border:1px solid #cfe0ea;border-left:5px solid #315C7D;border-radius:12px;background:#fff;padding:1rem 1.2rem;margin:0 0 1rem;box-shadow:0 4px 14px rgba(24,45,61,.06);}
+.resultado-principal-cifras{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:.6rem;}
+.resultado-cifra{display:flex;flex-direction:column;min-width:130px;padding:.55rem .9rem;border-radius:10px;background:#f3f7fa;}
+.resultado-cifra-valor{font-size:1.55rem;font-weight:700;color:#203F59;line-height:1.2;}
+.resultado-cifra-nombre{font-size:.8rem;color:#5E6F7B;}
+.resultado-principal-lectura{font-size:1.02rem;margin:.2rem 0 .7rem;color:#2b3b47;}
+.frase-apa{background:#f2fbf9;border:1px solid #cfe9e3;border-radius:10px;padding:.7rem .9rem;}
+.frase-apa-cabecera{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.35rem;}
+.frase-apa-texto{margin:0 0 .3rem;font-size:.98rem;color:#1f3a2f;}
+
+/* Supuestos como tarjetas con semáforo. */
+.supuestos-resumen{font-size:1rem;color:#2b3b47;background:#f7fafb;border-radius:10px;padding:.65rem .9rem;margin-bottom:.8rem;}
+.supuestos-lista{display:grid;gap:.6rem;}
+.supuesto-tarjeta{border:1px solid #e2e8ed;border-left:5px solid #9fb3c2;border-radius:10px;background:#fff;padding:.7rem .95rem;}
+.supuesto-tarjeta p{margin:.3rem 0 0;white-space:normal;}
+.supuesto-tarjeta-cabecera{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.supuesto-pastilla{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:.15rem .65rem;}
+.supuesto-rotulo{font-weight:600;color:#44596a;}
+.supuesto-referencia{margin-top:.35rem;font-size:.9rem;color:#5E6F7B;}
+.supuesto-referencia summary{cursor:pointer;color:#315C7D;}
+.supuesto-verde{border-left-color:#2e8b57;} .pastilla-verde{background:#e3f4ea;color:#1d6b40;}
+.supuesto-amarillo{border-left-color:#d29b2f;} .pastilla-amarillo{background:#fdf1d8;color:#7a5410;}
+.supuesto-rojo{border-left-color:#d0763a;} .pastilla-rojo{background:#fbe6d9;color:#8a3f12;}
+.supuesto-revision{border-left-color:#5b8db0;} .pastilla-revision{background:#e6f0f7;color:#2a5677;}
+
+/* Recuadro de Reproducir en R dentro de la paleta. */
+.puente-r-decision{background:#eef4f8!important;border:1px solid #cfe0ea!important;border-left:4px solid #315C7D!important;color:#203F59!important;}
+.puente-r pre code{padding:0!important;background:transparent!important;}
+
+/* v1.2.1 · Tablas en pantalla con las tres rayas APA:
+   raya superior, raya bajo el encabezado y raya final; sin líneas verticales
+   ni líneas entre filas. Aplica a tablas HTML y a DataTables (incluida la
+   variante con desplazamiento horizontal, que separa encabezado y cuerpo). */
+html body.suite-integrated.suite-integrated.suite-integrated :is(table.tabla-apa, table.tabla-apa-pura, table.tabla-apa-multiple, table.aq-desc-table){
+  border-collapse:collapse!important;border-left:0!important;border-right:0!important;
+  border-top:1.6px solid #20252B!important;border-bottom:1.6px solid #20252B!important}
+html body.suite-integrated.suite-integrated.suite-integrated :is(table.tabla-apa, table.tabla-apa-pura, table.tabla-apa-multiple, table.aq-desc-table) > thead > tr > th{
+  border-top:0!important;border-left:0!important;border-right:0!important;
+  border-bottom:1px solid #20252B!important;background:#fff!important}
+html body.suite-integrated.suite-integrated.suite-integrated :is(table.tabla-apa, table.tabla-apa-pura, table.tabla-apa-multiple, table.aq-desc-table) > tbody > tr > td{
+  border-top:0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;box-shadow:none!important}
+html body.suite-integrated.suite-integrated.suite-integrated :is(table.tabla-apa, table.tabla-apa-pura, table.tabla-apa-multiple, table.aq-desc-table) > tbody > tr:last-child > td{
+  border-bottom:0!important}
+/* DataTables con scrollX: la tabla del encabezado lleva la raya superior y la del encabezado;
+   la tabla del cuerpo (con su encabezado oculto) solo la raya final. */
+html body.suite-integrated.suite-integrated.suite-integrated .dataTables_scrollHead table.tabla-apa{border-bottom:0!important}
+html body.suite-integrated.suite-integrated.suite-integrated .dataTables_scrollBody table.tabla-apa{border-top:0!important}
+html body.suite-integrated.suite-integrated.suite-integrated .dataTables_scrollBody table.tabla-apa > thead > tr > th{border-bottom:0!important}
+html body.suite-integrated.suite-integrated.suite-integrated .dataTables_scrollHead + .dataTables_scrollBody table.tabla-apa{border-top:0!important}
+html body.suite-integrated.suite-integrated.suite-integrated .dataTables_wrapper:has(table.tabla-apa) .dataTables_scrollBody{border-bottom:0!important}
+/* v1.2.1 · Panel de bases de ejemplo */
+.aq-ejemplos-docs{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.35rem}
+.aq-ejemplos-docs .btn{background:#fff!important;color:#315C7D!important;border-color:#315C7D!important;opacity:1!important}
+.aq-ejemplos .btn.shiny-download-link{opacity:1!important;pointer-events:auto}
+
+/* ==========================================================================
+   v1.2.0 · Menú lateral único (R/menu_lateral.R, www/menu_lateral.js)
+   Una sola navegación: programa > pantalla > variante. Las pestañas
+   originales quedan en el DOM, ocultas.
+   ========================================================================== */
+html body.suite-integrated.suite-con-menu{
+  --allqu-navbar-height:54px;
+  --allqu-tabs-height:0px;
+  --allqu-fixed-header-height:calc(var(--allqu-navbar-height) + var(--allqu-program-height));
+  --allqu-menu-ancho:236px;
+}
+html body.suite-integrated.suite-con-menu .navbar .navbar-nav,
+html body.suite-integrated.suite-con-menu nav.navbar button.navbar-toggler.navbar-toggler,
+html body.suite-integrated.suite-con-menu .navbar button.navbar-toggle,
+html body.suite-integrated.suite-con-menu .navbar .navbar-collapse,
+html body.suite-integrated.suite-con-menu .suite-fixed-tabs-host,
+html body.suite-integrated.suite-con-menu ul.nav.suite-nav-oculta,
+html body.suite-integrated.suite-con-menu .suite-program-pane .suite-main-tabs ul.nav.suite-nav-oculta,
+html body.suite-integrated.suite-con-menu .suite-program-pane .suite-main-tabs > .tabbable > ul.nav.suite-nav-oculta{display:none!important;}
+html body.suite-integrated.suite-con-menu .navbar>.container-fluid{padding-left:2.6rem!important;}
+html body.suite-integrated.suite-con-menu .suite-shell-secondary{
+  height:var(--allqu-program-height)!important; min-height:var(--allqu-program-height)!important;
+}
+html body.suite-integrated.suite-con-menu .navbar ~ .container-fluid{
+  margin-left:var(--allqu-menu-ancho)!important;
+  width:calc(100% - var(--allqu-menu-ancho))!important; max-width:none!important;
+  transition:margin-left .18s ease;
+}
+html body.suite-integrated.suite-con-menu.suite-menu-cerrado .navbar ~ .container-fluid{margin-left:0!important; width:100%!important;}
+
+.suite-menu-lateral{display:none;}
+html body.suite-integrated.suite-con-menu .suite-menu-lateral{
+  display:block; position:fixed; z-index:2985;
+  top:var(--allqu-fixed-header-height); bottom:0; left:0; width:var(--allqu-menu-ancho);
+  overflow-y:auto; background:#fff; border-right:1px solid var(--allqu-border);
+  padding:.6rem 0 2rem; transition:transform .18s ease;
+  font-size:.92rem;
+}
+html body.suite-integrated.suite-con-menu.suite-menu-cerrado .suite-menu-lateral{transform:translateX(-100%);}
+html body.suite-integrated.suite-en-bienvenida .suite-menu-lateral,
+html body.suite-integrated.suite-en-bienvenida .suite-menu-toggle{display:none!important;}
+
+.suite-menu-grupos,.suite-menu-items,.suite-menu-hijos{list-style:none;margin:0;padding:0;}
+.suite-menu-grupo{border-bottom:1px solid #eef2f5;}
+.suite-menu-grupo-titulo{
+  width:100%; display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto; column-gap:.6rem; align-items:center;
+  border:0; background:transparent; padding:.62rem 1rem; text-align:left; cursor:pointer;
+  color:#243b4f;
+}
+.suite-menu-grupo-titulo::after{content:"\203A"; grid-column:3; grid-row:1 / span 2; color:#9aa8b4; font-size:1.1rem; transition:transform .15s;}
+.suite-menu-grupo.abierto>.suite-menu-grupo-titulo::after{transform:rotate(90deg);}
+.suite-menu-perrito{grid-column:1; grid-row:1 / span 2; width:34px; height:34px; border-radius:50%;
+  border:2px solid #e3eaef; background:#fff; object-fit:cover; transition:transform .15s, border-color .15s;}
+.suite-menu-grupo.actual .suite-menu-perrito{border-color:var(--allqu-accent); transform:scale(1.06);}
+.suite-menu-grupo-titulo:hover .suite-menu-perrito{transform:rotate(-6deg) scale(1.06);}
+.suite-menu-grupo-nombre{grid-column:2; font-weight:750; font-size:.93rem; line-height:1.2;}
+.suite-menu-grupo-programa{grid-column:2; font-size:.72rem; color:#8394a3; font-weight:600; line-height:1.2;}
+.suite-menu-grupo.actual>.suite-menu-grupo-titulo .suite-menu-grupo-nombre{color:var(--allqu-primary);}
+.suite-menu-items{display:none; padding-bottom:.4rem;}
+.suite-menu-grupo.abierto>.suite-menu-items{display:block;}
+.suite-menu-link{
+  display:block; padding:.36rem 1rem .36rem 3.15rem; color:#3d5163; text-decoration:none;
+  border-left:3px solid transparent; line-height:1.25;
+}
+.suite-menu-link:hover{background:#f3f6f9; color:var(--allqu-primary); text-decoration:none;}
+.suite-menu-link.activo{border-left-color:var(--allqu-accent); background:#eef6f8; color:var(--allqu-primary); font-weight:700;}
+.suite-menu-hijos{display:none; padding:.1rem 0 .25rem;}
+.suite-menu-item.abierto>.suite-menu-hijos{display:block;}
+.suite-menu-link.suite-menu-hijo{padding-left:3.9rem; font-size:.86rem; color:#5a6c7b;}
+.suite-menu-link.suite-menu-hijo.activo{background:transparent; border-left-color:transparent; color:#0f8f78; font-weight:700;}
+.suite-menu-link.suite-menu-hijo.activo::before{content:"\2022\00a0"; color:var(--allqu-accent);}
+
+.suite-menu-toggle{display:none;}
+html body.suite-integrated.suite-con-menu .suite-menu-toggle{
+  display:flex; align-items:center; justify-content:center;
+  position:fixed; z-index:3001; top:calc((var(--allqu-navbar-height) - 34px) / 2); left:.55rem;
+  width:34px; height:34px; border:0; border-radius:8px; cursor:pointer;
+  background:rgba(255,255,255,.12); color:#fff; font-size:1.15rem; line-height:1;
+}
+html body.suite-integrated.suite-con-menu .suite-menu-toggle:hover{background:rgba(255,255,255,.24);}
+@media (max-width: 899px){
+  html body.suite-integrated.suite-con-menu .navbar ~ .container-fluid{margin-left:0!important; width:100%!important;}
+  html body.suite-integrated.suite-con-menu .suite-menu-lateral{box-shadow:6px 0 18px rgba(20,40,60,.18);}
+}
+@media print{
+  .suite-menu-lateral,.suite-menu-toggle{display:none!important;}
+  html body.suite-integrated.suite-con-menu .navbar ~ .container-fluid{margin-left:0!important;}
+}
+
+/* v1.2.0 · Textos largos plegados (details.suite-plegable) */
+html body.suite-integrated details.suite-plegable > summary{
+  cursor:pointer; list-style:none; display:block; font-weight:700; color:#23405a;
+  padding:.1rem 0 .1rem 1.25rem; position:relative; line-height:1.4;
+}
+html body.suite-integrated details.suite-plegable > summary::-webkit-details-marker{display:none;}
+html body.suite-integrated details.suite-plegable > summary::before{
+  content:"\25B8"; position:absolute; left:.1rem; top:.1rem; color:var(--allqu-accent); transition:transform .15s;
+}
+html body.suite-integrated details.suite-plegable[open] > summary::before{transform:rotate(90deg);}
+html body.suite-integrated details.suite-plegable[open] > summary{margin-bottom:.55rem;}
+html body.suite-integrated details.suite-plegable > summary strong{font-weight:800;}
+html body.suite-integrated details.suite-plegable:not([open]) > summary{font-weight:650;}
+html body.suite-integrated details.marco-psicometrico-yupaq.suite-plegable:not([open]),
+html body.suite-integrated details.conv-privacy-notice.suite-plegable:not([open]){padding-top:.7rem!important; padding-bottom:.7rem!important;}
+html body.suite-integrated.suite-con-menu.suite-global-page .suite-menu-lateral{top:var(--allqu-navbar-height);}
+
+/* Pie de autoría en el menú lateral */
+.suite-menu-autoria { margin: 14px 16px 18px; font-size: 11px; line-height: 1.4; color: #7a8794; }

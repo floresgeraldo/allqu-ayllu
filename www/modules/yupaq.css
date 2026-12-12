@@ -1,0 +1,175 @@
+/* Allqu Ayllu · Código y documentos elaborados por ChatGPT (OpenAI) y Claude (Anthropic) bajo la dirección de Geraldo César Flores Suárez. Licencia GPL-3. */
+/* Estilos originales de yupaq acotados a su módulo. v1.0.0 */
+.suite-program-pane[data-program="yupaq"] {--azul:#234F73;--azul2:#173B59;--claro:#EAF2F8;--fondo:#F5F8FA;--borde:#DCE5EB;--texto:#23313C;--muted:#667784}
+.suite-program-pane[data-program="yupaq"] {background:var(--fondo);color:var(--texto)}
+.suite-program-pane[data-program="yupaq"] .cabecera-yupaq {display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem}.suite-program-pane[data-program="yupaq"] .marca-yupaq {display:flex;flex-direction:column;line-height:1.05}.suite-program-pane[data-program="yupaq"] .marca-yupaq span {font-size:1.45rem;font-weight:850}.suite-program-pane[data-program="yupaq"] .marca-yupaq small {font-size:.75rem;opacity:.82;margin-top:.2rem}.suite-program-pane[data-program="yupaq"] .boton-menu {color:#fff;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);font-weight:750}.suite-program-pane[data-program="yupaq"] .boton-menu:hover {color:#fff;background:rgba(255,255,255,.24)}
+.suite-program-pane[data-program="yupaq"] .barra-contextual {margin:0 0 1rem;padding:1.15rem 1.3rem;border-top:5px solid var(--azul);border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(35,55,70,.06)}.suite-program-pane[data-program="yupaq"] .barra-contextual h2 {margin:0 0 .2rem;color:var(--azul2);font-weight:850}.suite-program-pane[data-program="yupaq"] .barra-contextual p {margin:0;color:var(--muted)}
+.suite-program-pane[data-program="yupaq"] .card-seccion,
+.suite-program-pane[data-program="yupaq"] .card {border-color:var(--borde);box-shadow:0 3px 14px rgba(35,55,70,.055);border-radius:14px}.suite-program-pane[data-program="yupaq"] .card-header {font-weight:800;color:var(--azul2);background:#fff}.suite-program-pane[data-program="yupaq"] .tarjeta-destacada {border-top:4px solid var(--azul)}
+.suite-program-pane[data-program="yupaq"] .advertencia-fuerte,
+.suite-program-pane[data-program="yupaq"] .advertencia-recomendacion,
+.suite-program-pane[data-program="yupaq"] .mensaje-principio,
+.suite-program-pane[data-program="yupaq"] .diagnostico-ok {margin:.8rem 0;padding:.9rem 1rem;border-radius:10px}.suite-program-pane[data-program="yupaq"] .advertencia-fuerte {border-left:5px solid #A04B3F;background:#FFF0ED}.suite-program-pane[data-program="yupaq"] .advertencia-recomendacion {border-left:5px solid #C1842F;background:#FFF8E9}.suite-program-pane[data-program="yupaq"] .mensaje-principio {border-left:5px solid var(--azul);background:var(--claro)}.suite-program-pane[data-program="yupaq"] .diagnostico-ok {border-left:5px solid #2F6F59;background:#EFF8F4}
+.suite-program-pane[data-program="yupaq"] .semaforo-card {padding:1.2rem 1.3rem;border-radius:14px;margin-bottom:1rem;background:#fff;border:1px solid var(--borde)}.suite-program-pane[data-program="yupaq"] .semaforo-card.verde {border-left:8px solid #2F6F59}.suite-program-pane[data-program="yupaq"] .semaforo-card.amarillo {border-left:8px solid #D39A32}.suite-program-pane[data-program="yupaq"] .semaforo-card.rojo {border-left:8px solid #A5453A}.suite-program-pane[data-program="yupaq"] .semaforo-card h3,
+.suite-program-pane[data-program="yupaq"] .semaforo-card h4 {margin-top:0}
+.suite-program-pane[data-program="yupaq"] .metricas {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.suite-program-pane[data-program="yupaq"] .metricas div {padding:.7rem;border:1px solid var(--borde);border-radius:10px;background:#F9FBFC}.suite-program-pane[data-program="yupaq"] .metricas strong {display:block;font-size:1.1rem;color:var(--azul2)}.suite-program-pane[data-program="yupaq"] .metricas span {color:var(--muted);font-size:.78rem}
+.suite-program-pane[data-program="yupaq"] .matriz-evidencias {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}.suite-program-pane[data-program="yupaq"] .evidencia-chip {padding:.8rem;border:1px solid var(--borde);border-radius:10px;background:#FBFCFD}.suite-program-pane[data-program="yupaq"] .evidencia-chip span {display:block;color:var(--azul);font-weight:900;font-size:1.15rem}
+.suite-program-pane[data-program="yupaq"] .ayuda-plegable {margin:.8rem 0;border:1px solid var(--borde);border-radius:12px;background:#fff}.suite-program-pane[data-program="yupaq"] .ayuda-plegable summary {cursor:pointer;padding:.9rem 1rem;color:var(--azul2);font-weight:800}.suite-program-pane[data-program="yupaq"] .ayuda-contenido {padding:0 1rem 1rem}
+@media(max-width:900px){.suite-program-pane[data-program="yupaq"] .matriz-evidencias {grid-template-columns:1fr 1fr}.suite-program-pane[data-program="yupaq"] .metricas {grid-template-columns:1fr}.suite-program-pane[data-program="yupaq"] .cabecera-yupaq {align-items:flex-start}}
+
+
+/* v1.0.0. estabilidad de viewport y controles */
+.suite-program-pane[data-program="yupaq"] .suite-module-main {
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.suite-program-pane[data-program="yupaq"] .suite-route-panel.suite-route-active {
+  overflow: visible !important;
+  min-height: 0 !important;
+}
+.suite-program-pane[data-program="yupaq"] button,
+.suite-program-pane[data-program="yupaq"] .btn {
+  pointer-events: auto !important;
+}
+
+
+/* v1.0.0. banco de variables Yupaq */
+.aq24-yupaq-bank{border:1px solid #e4e7ec;border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.aq24-yupaq-bank-head{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#f8fafc;border-bottom:1px solid #e4e7ec}
+.aq24-yupaq-bank-head span{font-size:.8rem;color:#667085}
+.aq24-yupaq-tags{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;padding:10px}
+.aq24-yupaq-tag{font-size:.8rem;padding:4px 7px;border-radius:999px;background:#f2f4f7}
+.aq24-yupaq-tag.es-item{background:#e8f5ee;font-weight:600}
+
+
+/* =========================================================
+   v1.0.0. jerarquía macro/micro
+   Macro: proceso/modelo. Micro: lectura de resultados.
+   ========================================================= */
+.aq-macro-tabs{
+  margin: .25rem 0 1rem 0;
+  padding: .35rem;
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: .75rem;
+  background: rgba(0,0,0,.025);
+}
+.aq-macro-tabs .nav{
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+.aq-macro-tabs .nav-link{
+  font-weight: 650;
+  min-height: 40px;
+  display:flex;
+  align-items:center;
+}
+.aq23-results .nav-tabs,
+.espacio-resultados .nav-tabs{
+  flex-wrap: wrap;
+}
+.aq23-results .nav-link,
+.espacio-resultados .nav-link{
+  font-size: .94rem;
+}
+
+
+/* =========================================================
+   v1.0.0. navegación superior única por pestañas
+   ========================================================= */
+.suite-route-tabs{
+  margin: .25rem 0 1rem 0;
+  padding: .35rem;
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: .75rem;
+  background: rgba(0,0,0,.025);
+}
+.suite-route-tabs .nav{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:wrap !important;
+  gap:.3rem !important;
+}
+.suite-route-tabs .nav-link{
+  width:auto !important;
+  min-height:40px;
+  font-weight:700;
+  text-align:center;
+}
+
+
+/* =========================================================
+   v1.0.0. gráficos adaptativos a la pantalla
+   ========================================================= */
+.shiny-plot-output{
+  width:100% !important;
+  height:clamp(400px, 62vh, 760px) !important;
+  min-height:400px;
+}
+.panel-grafico{
+  width:100%;
+  height:clamp(400px, 62vh, 760px);
+  min-height:400px;
+  overflow:hidden;
+}
+.panel-grafico .shiny-plot-output{
+  height:100% !important;
+  min-height:0;
+}
+@media (max-width: 768px){
+  .shiny-plot-output,
+  .panel-grafico{
+    height:clamp(340px, 54vh, 560px) !important;
+    min-height:340px;
+  }
+}
+
+
+/* =========================================================
+   v1.0.0. lectura gráfica e intuitividad web
+   ========================================================= */
+.aq-plot-panel{
+  width:100%;
+  min-width:0;
+}
+.aq-plot-hint{
+  display:flex;
+  align-items:flex-start;
+  gap:.55rem;
+  margin:.55rem .15rem .35rem;
+  padding:.65rem .8rem;
+  border:1px solid rgba(49,92,125,.18);
+  border-radius:.7rem;
+  background:rgba(49,92,125,.045);
+  font-size:.92rem;
+  line-height:1.35;
+}
+.aq-plot-hint strong{
+  white-space:nowrap;
+}
+.aq-plot-hint span{
+  color:#5f6b76;
+}
+.nav-tabs .nav-link.active,
+.nav-pills .nav-link.active{
+  font-weight:700;
+}
+@media(max-width:768px){
+  .aq-plot-hint{display:block}
+  .aq-plot-hint strong{display:block;margin-bottom:.2rem}
+}
+
+
+/* v1.0.29. auditoría visual: tablas, código y contenido ancho contenidos en el panel */
+.suite-program-pane .dataTables_wrapper,
+.suite-program-pane .table-responsive,
+.suite-program-pane .html-fill-item,
+.suite-program-pane .card-body {max-width:100%;min-width:0;}
+.suite-program-pane .dataTables_scroll,
+.suite-program-pane .dataTables_scrollBody {max-width:100%;overflow-x:auto !important;}
+.suite-program-pane table.dataTable {width:100% !important;max-width:100%;}
+.suite-program-pane pre {max-width:100%;overflow-x:auto;white-space:pre;}
+.suite-program-pane .ayuda-contenido {min-width:0;overflow-wrap:anywhere;}
+@media(max-width:900px){
+  .suite-program-pane .card-body{padding-left:.8rem;padding-right:.8rem;}
+  .suite-program-pane .dataTables_wrapper{font-size:.9rem;}
+}

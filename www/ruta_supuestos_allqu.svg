@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
+<rect width="1200" height="430" rx="28" fill="#f7f9fb"/>
+<text x="600" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#123d75">Cuando un supuesto requiere atención</text>
+<g font-family="Arial, sans-serif" font-size="22" fill="#243747">
+<rect x="55" y="135" width="235" height="120" rx="22" fill="#ffffff" stroke="#8db7dc" stroke-width="3"/><text x="173" y="180" text-anchor="middle" font-weight="700">1. Revisa la evidencia</text><text x="173" y="215" text-anchor="middle" font-size="18">prueba, gráfico y diseño</text>
+<rect x="345" y="135" width="235" height="120" rx="22" fill="#ffffff" stroke="#8db7dc" stroke-width="3"/><text x="463" y="180" text-anchor="middle" font-weight="700">2. Pregunta</text><text x="463" y="213" text-anchor="middle" font-size="18">¿esta prueba necesita</text><text x="463" y="238" text-anchor="middle" font-size="18">ese supuesto?</text>
+<rect x="635" y="82" width="250" height="120" rx="22" fill="#eef8f1" stroke="#59a875" stroke-width="3"/><text x="760" y="126" text-anchor="middle" font-weight="700">No lo necesita</text><text x="760" y="160" text-anchor="middle" font-size="18">continúa y revisa sus</text><text x="760" y="184" text-anchor="middle" font-size="18">supuestos propios</text>
+<rect x="635" y="245" width="250" height="120" rx="22" fill="#fff7e7" stroke="#db9c31" stroke-width="3"/><text x="760" y="288" text-anchor="middle" font-weight="700">Sí lo necesita</text><text x="760" y="322" text-anchor="middle" font-size="18">usa la alternativa que</text><text x="760" y="346" text-anchor="middle" font-size="18">Allqu ofrezca, si procede</text>
+<rect x="940" y="135" width="205" height="120" rx="22" fill="#ffffff" stroke="#8db7dc" stroke-width="3"/><text x="1042" y="180" text-anchor="middle" font-weight="700">3. Interpreta</text><text x="1042" y="213" text-anchor="middle" font-size="18">con límites y</text><text x="1042" y="238" text-anchor="middle" font-size="18">justificación</text>
+</g>
+<g stroke="#315C7D" stroke-width="5" fill="none"><path d="M290 195 H345"/><path d="M580 195 H610 V142 H635"/><path d="M580 195 H610 V305 H635"/><path d="M885 142 H915 V195 H940"/><path d="M885 305 H915 V195 H940"/></g>
+<g fill="#315C7D"><polygon points="345,195 330,186 330,204"/><polygon points="635,142 620,133 620,151"/><polygon points="635,305 620,296 620,314"/><polygon points="940,195 925,186 925,204"/></g>
+<text x="600" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#506273">Una alerta orienta una decisión metodológica. No invalida automáticamente el análisis.</text>
+</svg>
